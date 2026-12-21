@@ -18,6 +18,7 @@ const commandOrder = [
     'list',
     'top',
     'reset',
+    'loop',
     'stop',
     'forget',
     'restore',

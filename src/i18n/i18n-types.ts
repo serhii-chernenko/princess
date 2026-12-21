@@ -111,6 +111,89 @@ type RootTranslation = {
 	 * @param {string} username
 	 */
 	successReset: RequiredParams<'username'>
+	resetLoop: {
+		/**
+		 * A​u​t​o​m​a​t​i​c​ ​s​c​o​r​e​ ​r​e​s​e​t​ ​i​s​ ​o​f​f​.
+		 */
+		statusOff: string
+		/**
+		 * S​c​o​r​e​s​ ​r​e​s​e​t​ ​a​u​t​o​m​a​t​i​c​a​l​l​y​ ​{​s​c​h​e​d​u​l​e​}​.​ ​�​�​
+	​N​e​x​t​ ​r​e​s​e​t​:​ ​{​d​a​t​e​}​,​ ​0​0​:​0​0​ ​K​y​i​v​ ​t​i​m​e​.
+		 * @param {string} date
+		 * @param {string} schedule
+		 */
+		statusOn: RequiredParams<'date' | 'schedule'>
+		schedule: {
+			/**
+			 * e​v​e​r​y​ ​w​e​e​k​ ​(​{​w​e​e​k​d​a​y​}​)
+			 * @param {string} weekday
+			 */
+			weekly: RequiredParams<'weekday'>
+			/**
+			 * e​v​e​r​y​ ​m​o​n​t​h​ ​(​d​a​y​ ​{​d​a​y​}​)
+			 * @param {number} day
+			 */
+			monthly: RequiredParams<'day'>
+			/**
+			 * e​v​e​r​y​ ​y​e​a​r​ ​(​{​d​a​t​e​}​)
+			 * @param {string} date
+			 */
+			yearly: RequiredParams<'date'>
+		}
+		/**
+		 * H​o​w​ ​t​o​ ​s​e​t​ ​i​t​ ​u​p​ ​(​a​d​m​i​n​s​ ​o​n​l​y​)​:​
+	​/​l​o​o​p​ ​w​e​e​k​l​y​ ​-​ ​e​v​e​r​y​ ​M​o​n​d​a​y​
+	​/​l​o​o​p​ ​w​e​e​k​l​y​ ​f​r​i​d​a​y​ ​-​ ​e​v​e​r​y​ ​F​r​i​d​a​y​
+	​/​l​o​o​p​ ​m​o​n​t​h​l​y​ ​-​ ​o​n​ ​t​h​e​ ​1​s​t​
+	​/​l​o​o​p​ ​m​o​n​t​h​l​y​ ​1​5​ ​-​ ​o​n​ ​t​h​e​ ​1​5​t​h​
+	​/​l​o​o​p​ ​y​e​a​r​l​y​ ​-​ ​o​n​ ​1​ ​J​a​n​u​a​r​y​
+	​/​l​o​o​p​ ​y​e​a​r​l​y​ ​2​5​.​1​2​ ​-​ ​o​n​ ​2​5​ ​D​e​c​e​m​b​e​r​ ​(​d​a​y​.​m​o​n​t​h​)​
+	​/​l​o​o​p​ ​o​f​f​ ​-​ ​t​u​r​n​ ​i​t​ ​o​f​f​
+	​/​l​o​o​p​ ​n​o​w​ ​-​ ​r​e​s​e​t​ ​r​i​g​h​t​ ​n​o​w​ ​t​o​ ​s​e​e​ ​h​o​w​ ​i​t​ ​w​o​r​k​s​
+	​
+	​I​f​ ​a​ ​m​o​n​t​h​ ​i​s​ ​s​h​o​r​t​e​r​,​ ​t​h​e​ ​r​e​s​e​t​ ​h​a​p​p​e​n​s​ ​o​n​ ​i​t​s​ ​l​a​s​t​ ​d​a​y​.
+		 */
+		usage: string
+		/**
+		 * I​ ​d​i​d​n​'​t​ ​g​e​t​ ​t​h​a​t​ ​�​�​‍​♀​️
+		 */
+		invalid: string
+		/**
+		 * C​h​o​o​s​e​ ​a​ ​p​e​r​i​o​d​ ​f​i​r​s​t​,​ ​f​o​r​ ​e​x​a​m​p​l​e​ ​/​l​o​o​p​ ​w​e​e​k​l​y
+		 */
+		nowNeedsSchedule: string
+		/**
+		 * N​o​b​o​d​y​ ​h​a​s​ ​a​n​y​ ​p​o​i​n​t​s​ ​y​e​t​,​ ​t​h​e​r​e​ ​i​s​ ​n​o​t​h​i​n​g​ ​t​o​ ​r​e​s​e​t​ ​�​�​‍​♀​️
+		 */
+		nothingToReset: string
+		doneTitle: {
+			/**
+			 * T​h​e​ ​w​e​e​k​ ​i​s​ ​o​v​e​r​!
+			 */
+			weekly: string
+			/**
+			 * T​h​e​ ​m​o​n​t​h​ ​i​s​ ​o​v​e​r​!
+			 */
+			monthly: string
+			/**
+			 * T​h​e​ ​y​e​a​r​ ​i​s​ ​o​v​e​r​!
+			 */
+			yearly: string
+		}
+		/**
+		 * <​s​t​r​o​n​g​>​{​t​i​t​l​e​}​ ​�​�​<​/​s​t​r​o​n​g​>​
+	​
+	​{​t​o​p​}​
+	​
+	​S​c​o​r​e​s​ ​a​r​e​ ​b​a​c​k​ ​t​o​ ​z​e​r​o​ ​a​n​d​ ​t​h​e​ ​g​a​m​e​ ​g​o​e​s​ ​o​n​.​ ​N​e​x​t​ ​r​e​s​e​t​:​ ​{​d​a​t​e​}​.​
+	​A​n​ ​a​d​m​i​n​ ​c​a​n​ ​b​r​i​n​g​ ​t​h​e​ ​s​c​o​r​e​s​ ​b​a​c​k​ ​w​i​t​h​ ​/​r​e​s​t​o​r​e​@​{​u​s​e​r​n​a​m​e​}​ ​w​i​t​h​i​n​ ​7​ ​d​a​y​s​.
+		 * @param {string} date
+		 * @param {string} title
+		 * @param {string} top
+		 * @param {string} username
+		 */
+		done: RequiredParams<'date' | 'title' | 'top' | 'username'>
+	}
 	/**
 	 * T​h​e​ ​g​a​m​e​ ​i​s​ ​p​a​u​s​e​d​ ​⏸​️​ ​P​l​a​y​e​r​s​ ​a​n​d​ ​s​c​o​r​e​s​ ​a​r​e​ ​k​e​p​t​.​
 ​T​o​ ​r​e​s​u​m​e​,​ ​a​n​ ​a​d​m​i​n​ ​r​u​n​s​ ​/​s​t​a​r​t​.
@@ -269,6 +352,10 @@ type RootTranslation = {
 		 * /​r​e​s​e​t​ ​-​ ​R​e​s​e​t​ ​p​l​a​y​e​r​ ​s​c​o​r​e​s​ ​(​c​a​n​ ​b​e​ ​u​n​d​o​n​e​ ​w​i​t​h​ ​/​r​e​s​t​o​r​e​)
 		 */
 		reset: string
+		/**
+		 * /​l​o​o​p​ ​-​ ​R​e​s​e​t​ ​s​c​o​r​e​s​ ​a​u​t​o​m​a​t​i​c​a​l​l​y​ ​e​v​e​r​y​ ​w​e​e​k​,​ ​m​o​n​t​h​ ​o​r​ ​y​e​a​r
+		 */
+		loop: string
 		/**
 		 * /​s​t​o​p​ ​-​ ​P​a​u​s​e​ ​t​h​e​ ​g​a​m​e​ ​(​d​a​t​a​ ​i​s​ ​k​e​p​t​)
 		 */
@@ -803,6 +890,80 @@ Wait <strong>{hours}</strong> more {label}! 🙅‍♀️
 Changed your mind? An admin can bring them back with /restore@{username} within 7 days.
 	 */
 	successReset: (arg: { username: string }) => LocalizedString
+	resetLoop: {
+		/**
+		 * Automatic score reset is off.
+		 */
+		statusOff: () => LocalizedString
+		/**
+		 * Scores reset automatically {schedule}. 🔁
+	Next reset: {date}, 00:00 Kyiv time.
+		 */
+		statusOn: (arg: { date: string, schedule: string }) => LocalizedString
+		schedule: {
+			/**
+			 * every week ({weekday})
+			 */
+			weekly: (arg: { weekday: string }) => LocalizedString
+			/**
+			 * every month (day {day})
+			 */
+			monthly: (arg: { day: number }) => LocalizedString
+			/**
+			 * every year ({date})
+			 */
+			yearly: (arg: { date: string }) => LocalizedString
+		}
+		/**
+		 * How to set it up (admins only):
+	/loop weekly - every Monday
+	/loop weekly friday - every Friday
+	/loop monthly - on the 1st
+	/loop monthly 15 - on the 15th
+	/loop yearly - on 1 January
+	/loop yearly 25.12 - on 25 December (day.month)
+	/loop off - turn it off
+	/loop now - reset right now to see how it works
+
+	If a month is shorter, the reset happens on its last day.
+		 */
+		usage: () => LocalizedString
+		/**
+		 * I didn't get that 🤷‍♀️
+		 */
+		invalid: () => LocalizedString
+		/**
+		 * Choose a period first, for example /loop weekly
+		 */
+		nowNeedsSchedule: () => LocalizedString
+		/**
+		 * Nobody has any points yet, there is nothing to reset 🤷‍♀️
+		 */
+		nothingToReset: () => LocalizedString
+		doneTitle: {
+			/**
+			 * The week is over!
+			 */
+			weekly: () => LocalizedString
+			/**
+			 * The month is over!
+			 */
+			monthly: () => LocalizedString
+			/**
+			 * The year is over!
+			 */
+			yearly: () => LocalizedString
+		}
+		/**
+		 * <strong>{title} 👑</strong>
+
+	{top}
+
+	Scores are back to zero and the game goes on. Next reset: {date}.
+	An admin can bring the scores back with /restore@{username} within 7 days.
+		 */
+		done: (arg: { date: string, title: string, top: string, username: string }) => LocalizedString
+	}
 	/**
 	 * The game is paused ⏸️ Players and scores are kept.
 To resume, an admin runs /start.
@@ -948,6 +1109,10 @@ Players: <strong>{players}</strong>
 		 * /reset - Reset player scores (can be undone with /restore)
 		 */
 		reset: () => LocalizedString
+		/**
+		 * /loop - Reset scores automatically every week, month or year
+		 */
+		loop: () => LocalizedString
 		/**
 		 * /stop - Pause the game (data is kept)
 		 */

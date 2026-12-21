@@ -14,6 +14,11 @@ import {
     getMessages
 } from '../content/messages';
 import {
+    renderLoopResetAnnouncement,
+    renderResetLoopStatus
+} from '../content/reset-loop';
+import { formatTopList } from '../content/top-list';
+import {
     getLatestReleaseVersion as getReleaseVersion,
     renderReleaseNotes
 } from '../content/releases';
@@ -29,6 +34,7 @@ import {
     isForwardedReply,
     randomInt
 } from '../utils/telegram';
+import { parseResetLoopCommand } from '../utils/reset-loop';
 import { escapeHtml } from '../utils/strings';
 import { proposalTtlMinutes } from '../../db/repositories/proposal-request-repository';
 import type { WorkerBindings } from '../../worker/env';
@@ -56,6 +62,7 @@ export interface PrincessBotTelemetry {
             | 'resume'
             | 'forget'
             | 'restore'
+            | 'loop'
             | 'propose';
         result:
             | 'joined'
@@ -164,28 +171,6 @@ const assertAdminActor = (actorMember: ChatMember, locale: AppLocale) => {
 
 const isPrivateChat = (ctx: Context) => {
     return ctx.chat?.type === 'private';
-};
-
-const formatTopList = (
-    players: Array<{
-        player: {
-            displayName: string;
-        };
-        member: {
-            score: number;
-        };
-    }>
-) => {
-    return players
-        .slice(0, 10)
-        .map((player, index) => {
-            if (index === 0) {
-                return `${index + 1}. <strong>${escapeHtml(player.player.displayName)}</strong>: ${player.member.score} 👸`;
-            }
-
-            return `${index + 1}. ${escapeHtml(player.player.displayName)}: ${player.member.score}`;
-        })
-        .join('\n');
 };
 
 const formatAllPlayersList = (
@@ -1044,6 +1029,95 @@ export const createPrincessBot = (
                 result: 'success'
             });
             await ctx.sendMessage(LL.successReset({ username: ctx.me }));
+        } catch (error) {
+            await handleCommandError(ctx, error, locale, telemetry);
+        }
+    });
+
+    bot.command('loop', async ctx => {
+        let locale: AppLocale = getDefaultAppLocale();
+
+        try {
+            if (isForwardedReply(ctx.message)) {
+                return;
+            }
+
+            const actor = getCommandActor(ctx);
+            locale = await game.getLocale({
+                chatId: actor.chatId,
+                userId: actor.user.id,
+                isPrivateChat: isPrivateChat(ctx)
+            });
+            const LL = getMessages(locale);
+
+            if (isPrivateChat(ctx)) {
+                await ctx.sendMessage(LL.greetingsError());
+                return;
+            }
+
+            const command = parseResetLoopCommand(ctx.message.text);
+
+            if (command.type === 'status') {
+                const { schedule, nextResetAt } = await game.getResetLoop(
+                    actor.chatId,
+                    locale
+                );
+
+                await ctx.sendMessage(
+                    `${renderResetLoopStatus(schedule, nextResetAt, locale)}\n\n${LL.resetLoop.usage()}`
+                );
+                return;
+            }
+
+            const { actorMember } = await game.getChannelAndActor(
+                actor.chatId,
+                actor.user.id,
+                createChatMemberReader(ctx),
+                'command',
+                locale
+            );
+
+            assertAdminActor(actorMember, locale);
+
+            if (command.type === 'invalid') {
+                await ctx.sendMessage(
+                    `${LL.resetLoop.invalid()}\n\n${LL.resetLoop.usage()}`
+                );
+                return;
+            }
+
+            if (command.type === 'now') {
+                const now = new Date();
+                const result = await game.runLoopResetNow(
+                    actor.chatId,
+                    locale,
+                    now
+                );
+
+                await ctx.replyWithHTML(
+                    renderLoopResetAnnouncement(
+                        { ...result, now, username: ctx.me },
+                        locale
+                    )
+                );
+            } else {
+                const schedule =
+                    command.type === 'set' ? command.schedule : null;
+                const nextResetAt = await game.setResetLoop(
+                    actor.chatId,
+                    schedule,
+                    locale
+                );
+
+                await ctx.sendMessage(
+                    renderResetLoopStatus(schedule, nextResetAt, locale)
+                );
+            }
+
+            telemetry?.botActionCompleted({
+                action: 'loop',
+                result: 'success'
+            });
         } catch (error) {
             await handleCommandError(ctx, error, locale, telemetry);
         }

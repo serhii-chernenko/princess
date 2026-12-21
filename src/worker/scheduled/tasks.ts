@@ -16,11 +16,13 @@ import {
     type BotStateSnapshot
 } from './bot-state-snapshot';
 import { runReleaseBroadcast } from './release-broadcast';
+import { runDueResetLoops, type ResetLoopsSummary } from './reset-loops';
 
 const TASKS = {
     cleanup: 'maintenance:cleanup',
     releases: 'maintenance:releases',
-    releaseBroadcast: 'release:broadcast'
+    releaseBroadcast: 'release:broadcast',
+    resetLoops: 'game:reset-loops'
 } as const;
 
 const DAILY_CRON = '0 0 * * *';
@@ -28,7 +30,7 @@ export const RELEASE_BROADCAST_CRON = '*/10 * * * *';
 
 const getScheduledTaskNames = (cron: string): string[] => {
     if (cron === RELEASE_BROADCAST_CRON) {
-        return [TASKS.releaseBroadcast];
+        return [TASKS.resetLoops, TASKS.releaseBroadcast];
     }
 
     if (cron === DAILY_CRON) {
@@ -40,6 +42,10 @@ const getScheduledTaskNames = (cron: string): string[] => {
 
 interface ScheduledTaskDependencies {
     broadcastRelease?: (env: WorkerBindings) => Promise<unknown>;
+    runDueResetLoops?: (
+        env: WorkerBindings,
+        now: Date
+    ) => Promise<ResetLoopsSummary>;
     cleanupInactiveChannels?: (
         env: WorkerBindings,
         inactiveSince: Date
@@ -197,6 +203,42 @@ export const runScheduledTasks = async (
                 outcome: 'error',
                 errorType: getErrorType(error)
             });
+        }
+    }
+
+    if (
+        taskNames.includes(TASKS.resetLoops) &&
+        env.BOT_ENVIRONMENT !== 'preview'
+    ) {
+        try {
+            const summary = await (
+                dependencies.runDueResetLoops ?? runDueResetLoops
+            )(env, new Date(controller.scheduledTime));
+
+            if (summary.dueChannels > 0) {
+                emitTelemetryEvent(env, ctx, {
+                    event: 'reset_loops_completed',
+                    cron: controller.cron,
+                    outcome: summary.failedChannels > 0 ? 'error' : 'success',
+                    ...summary
+                });
+            }
+        } catch (error) {
+            // Score resets are retried by the next run and must never block the release cron.
+            emitTelemetryEvent(env, ctx, {
+                event: 'reset_loops_failed',
+                cron: controller.cron,
+                outcome: 'error',
+                errorType: getErrorType(error)
+            });
+            console.error(
+                JSON.stringify({
+                    event: 'reset_loops_failed',
+                    botEnvironment: env.BOT_ENVIRONMENT,
+                    cron: controller.cron,
+                    errorType: getErrorType(error)
+                })
+            );
         }
     }
 

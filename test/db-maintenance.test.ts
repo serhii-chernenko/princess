@@ -299,6 +299,7 @@ test('restore batch statements stay within 100 bound parameters', async () => {
                 createdAt: new Date(1_800_000_000_000),
                 expiresAt: new Date(1_800_000_600_000)
             },
+            resetLoop: null,
             now: new Date(1_800_000_000_000)
         })
     );

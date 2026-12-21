@@ -24,6 +24,26 @@ const en: BaseTranslation = {
     successLeave: `You won't be today's princess anymore, {name:string}! 🙍‍♀️`,
     alreadyLeave: `You already opted out of the game, {name:string}! 🙅‍♀️`,
     successReset: `Princess achievements wiped clean! 💇‍♀️\nChanged your mind? An admin can bring them back with /restore@{username:string} within 7 days.`,
+    resetLoop: {
+        statusOff: 'Automatic score reset is off.',
+        statusOn: `Scores reset automatically {schedule:string}. 🔁\nNext reset: {date:string}, 00:00 Kyiv time.`,
+        schedule: {
+            weekly: 'every week ({weekday:string})',
+            monthly: 'every month (day {day:number})',
+            yearly: 'every year ({date:string})'
+        },
+        usage: `How to set it up (admins only):\n/loop weekly - every Monday\n/loop weekly friday - every Friday\n/loop monthly - on the 1st\n/loop monthly 15 - on the 15th\n/loop yearly - on 1 January\n/loop yearly 25.12 - on 25 December (day.month)\n/loop off - turn it off\n/loop now - reset right now to see how it works\n\nIf a month is shorter, the reset happens on its last day.`,
+        invalid: `I didn't get that 🤷‍♀️`,
+        nowNeedsSchedule: 'Choose a period first, for example /loop weekly',
+        nothingToReset:
+            'Nobody has any points yet, there is nothing to reset 🤷‍♀️',
+        doneTitle: {
+            weekly: 'The week is over!',
+            monthly: 'The month is over!',
+            yearly: 'The year is over!'
+        },
+        done: `<strong>{title:string} 👑</strong>\n\n{top:string}\n\nScores are back to zero and the game goes on. Next reset: {date:string}.\nAn admin can bring the scores back with /restore@{username:string} within 7 days.`
+    },
     successStop: `The game is paused ⏸️ Players and scores are kept.\nTo resume, an admin runs /start.`,
     alreadyStop: `The game is already paused ⏸️\nTo resume, an admin runs /start.`,
     gameStopped: `The game is paused ⏸️ The princess detector is resting.\nTo resume, an admin runs /start.`,
@@ -57,6 +77,7 @@ const en: BaseTranslation = {
         list: '/list - Show all players',
         top: '/top - Show TOP-10 players',
         reset: '/reset - Reset player scores (can be undone with /restore)',
+        loop: '/loop - Reset scores automatically every week, month or year',
         stop: '/stop - Pause the game (data is kept)',
         forget: '/forget - Delete all group data (can be undone with /restore within 7 days)',
         restore:

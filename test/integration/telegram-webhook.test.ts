@@ -494,6 +494,50 @@ describe('Telegram webhook through the Worker on D1', () => {
         assert.equal(await countRows(harness, 'vote_wins'), 0);
     });
 
+    it('/loop is set by admins only, shows its state to everyone and resets on demand', async () => {
+        const sendLoop = (userId: number, args = '') => {
+            return send(userId, `/loop${args}`, { entityLength: 5 });
+        };
+
+        await send(77, '/start');
+        await send(77, '/join');
+        await send(78, '/join');
+
+        const LL = getMessages((await readChannel())?.language as never);
+
+        await sendLoop(nonAdminUserId, ' weekly');
+        assert.equal(readLastReplyText(), LL.accessDenied({ name: 'Ann' }));
+
+        await sendLoop(nonAdminUserId);
+        assert.ok(readLastReplyText().startsWith(LL.resetLoop.statusOff()));
+
+        await sendLoop(77, ' now');
+        assert.equal(readLastReplyText(), LL.resetLoop.nowNeedsSchedule());
+
+        await sendLoop(77, ' weekly 9');
+        assert.ok(readLastReplyText().startsWith(LL.resetLoop.invalid()));
+
+        await sendLoop(77, ' щотижня пт');
+        assert.match(readLastReplyText(), /щотижня \(п.ятниця\)/);
+
+        await sendLoop(nonAdminUserId);
+        assert.match(readLastReplyText(), /п.ятниця/);
+
+        await sendLoop(77, ' зараз');
+        assert.equal(readLastReplyText(), LL.resetLoop.nothingToReset());
+
+        await send(77, '/run');
+        await sendLoop(77, ' зараз');
+        assert.ok(
+            readLastReplyText().includes(LL.resetLoop.doneTitle.weekly())
+        );
+        assert.equal(await countRows(harness, 'channel_snapshots'), 1);
+        assert.notEqual((await readChannel())?.lastVoteAt, null);
+
+        await sendLoop(77, ' off');
+        assert.equal(readLastReplyText(), LL.resetLoop.statusOff());
+    });
+
     it('restore over a different current roster removes the orphaned extra players', async () => {
         await send(77, '/start');
         await send(77, '/join');

@@ -1,8 +1,13 @@
-import { and, eq, isNotNull, isNull, lt, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, isNotNull, isNull, lt, lte, ne, sql } from 'drizzle-orm';
 import { Effect } from 'effect';
 
 import type { AppDb } from '../client';
 import { channelMembers, channels } from '../schema';
+
+export type ResetLoopColumns = Pick<
+    typeof channels.$inferSelect,
+    'resetLoopPeriod' | 'resetLoopDay' | 'resetLoopMonth' | 'nextResetAt'
+>;
 
 const try_db = <A>(execute: () => Promise<A>) => {
     return Effect.tryPromise({
@@ -182,6 +187,44 @@ export const createChannelRepository = (db: AppDb) => {
                         lastVoteAt: null
                     })
                     .where(eq(channels.id, channelId));
+            });
+        },
+        updateResetLoop(channelId: number, resetLoop: ResetLoopColumns) {
+            return try_db(() => {
+                return db
+                    .update(channels)
+                    .set(resetLoop)
+                    .where(eq(channels.id, channelId));
+            });
+        },
+        listChannelsDueForReset(now: Date, limit: number) {
+            return try_db(() => {
+                return db
+                    .select()
+                    .from(channels)
+                    .where(lte(channels.nextResetAt, now))
+                    .orderBy(asc(channels.nextResetAt), asc(channels.id))
+                    .limit(limit);
+            });
+        },
+        moveNextReset(
+            channelId: number,
+            expectedNextResetAt: Date,
+            nextResetAt: Date
+        ) {
+            return try_db(async () => {
+                const moved = await db
+                    .update(channels)
+                    .set({ nextResetAt })
+                    .where(
+                        and(
+                            eq(channels.id, channelId),
+                            eq(channels.nextResetAt, expectedNextResetAt)
+                        )
+                    )
+                    .returning({ id: channels.id });
+
+                return moved.length > 0;
             });
         },
         countChannels() {

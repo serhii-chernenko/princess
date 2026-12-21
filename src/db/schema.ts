@@ -7,6 +7,8 @@ export {
     proposalRequests,
     releaseAnnouncements,
     releaseAnnouncementStatuses,
+    resetLoopPeriods,
+    type ResetLoopPeriod,
     telegramUpdates,
     telegramUpdateStatuses,
     voteWinModes,
