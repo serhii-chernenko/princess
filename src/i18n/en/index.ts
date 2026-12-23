@@ -53,16 +53,32 @@ const en: BaseTranslation = {
             yearly: 'Princesses of the year'
         },
         congrats: {
-            line01: `{nick:string}, you've collected so many crowns, it's time to buy a wardrobe for them!`,
-            line02: `{nick:string}, you're like grandma's soup: better with every single day!`,
-            line03: `There's a whole jar of peas under your mattress by now, {nick:string}, my princess!`,
-            line04: `What's sweeter than a cherry pie? Only you, {nick:string}!`,
-            line05: `{nick:string}, you're such a kitty that even Grumpy Cat cracked a smile!`,
-            line06: `{nick:string}, turn me down if you must, I'll still be happy you noticed me!`,
-            line07: `Roses are red, violets are blue, {nick:string}, no flower here is prettier than you!`,
-            line08: `{nick:string}, you're not just a cupcake, you're the whole bakery!`,
-            line09: `{nick:string}, that crown has grown on you, it only comes off with the hairdo!`,
-            line10: `The sun is down, the lights are out, and you, {nick:string}, are still shining!`
+            any: {
+                line01: `{nick:string}, you've collected so many crowns that the Tower of London wants to borrow a few!`,
+                line02: `There's a whole tin of peas under your mattress by now, {nick:string}, my princess!`,
+                line03: `{nick:string}, that crown has grown on you, it only comes off with the hairdo!`
+            },
+            weekly: {
+                line01: `Seven days, seven dwarfs, and still only one Snow White: you, {nick:string}!`,
+                line02: `{nick:string}, you melted so many hearts this week that the neighbours downstairs are complaining about a flood!`,
+                line03: `{nick:string}, milk goes off in a week, but you're a fine cheddar: you only get better!`,
+                line04: `{nick:string}, you're the dancing queen, and this week every night was Friday night!`,
+                line05: `The magic mirror wants a day off, {nick:string}, it spent all week repeating that you're the fairest!`
+            },
+            monthly: {
+                line01: `Fly me to the moon? No need, {nick:string}, you've been shining right here all month!`,
+                line02: `{nick:string}, the moon hid behind a cloud, because the real princess of the month is you!`,
+                line03: `{nick:string}, you stole so many hearts this month that Sherlock Holmes has taken the case!`,
+                line04: `{nick:string}, nobody touched the heating all month, your beauty kept the whole chat warm!`,
+                line05: `{nick:string}, this month's rent for the throne is paid in kisses, the palace keys are yours!`
+            },
+            yearly: {
+                line01: `{nick:string}, it rained all year, and we never noticed, because we had you!`,
+                line02: `Twelve months, twelve points from every jury: {nick:string}, you've won our Eurovision!`,
+                line03: `{nick:string}, everything got pricier this year, but you were priceless all along!`,
+                line04: `{nick:string}, a full year as a princess goes on your CV, the whole chat will be your reference!`,
+                line05: `{nick:string}, a calendar has 365 days, and every single one needs your photo!`
+            }
         },
         done: `<strong>{title:string} 🎉</strong>\n\n{winnerTitle:string}:\n\n👸 <strong>{winner:string}</strong>\n\n<em>{congrats:string}</em>\n\n<strong>Results 👑</strong>\n{top:string}\n\nScores are back to zero and the game goes on!\nNext reset: {date:string}\n\nAn admin can bring the scores back with /restore@{username:string} within 7 days.`
     },
@@ -178,7 +194,14 @@ const en: BaseTranslation = {
         line16: `{nick:string}, shine bright like a diamond!`,
         line17: `{nick:string}, you're sweet trouble in the best way!`,
         line18: `{nick:string}, with you around even winter starts feeling like spring!`,
-        line19: `{nick:string}, without you a warm summer night feels cold as winter!`
+        line19: `{nick:string}, without you a warm summer night feels cold as winter!`,
+        line20: `{nick:string}, you're like a Sunday roast: worth waiting for all week!`,
+        line21: `Jam first or cream first? You first, {nick:string}!`,
+        line22: `{nick:string}, you're such a kitty that even Puss in Boots took his hat off to you!`,
+        line23: `{nick:string}, even if you leave me on read, I'll frame those two blue ticks!`,
+        line24: `Roses are red, violets are blue, {nick:string}, the whole Chelsea Flower Show has nothing on you!`,
+        line25: `{nick:string}, you're not just a crumpet, you're the whole Bake Off tent!`,
+        line26: `Here comes the sun, {nick:string}, and it's asking you for tips on how to shine!`
     },
     faq: '<strong>Questions and answers:</strong>\n\n{faq:string}\n\n<strong>If you have any questions, feel free to contact the bot author:</strong>\n- Email: {mail:string}',
     help: {

@@ -209,56 +209,104 @@ type RootTranslation = {
 			yearly: string
 		}
 		congrats: {
-			/**
-			 * {​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​c​o​l​l​e​c​t​e​d​ ​s​o​ ​m​a​n​y​ ​c​r​o​w​n​s​,​ ​i​t​'​s​ ​t​i​m​e​ ​t​o​ ​b​u​y​ ​a​ ​w​a​r​d​r​o​b​e​ ​f​o​r​ ​t​h​e​m​!
-			 * @param {string} nick
-			 */
-			line01: RequiredParams<'nick'>
-			/**
-			 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​l​i​k​e​ ​g​r​a​n​d​m​a​'​s​ ​s​o​u​p​:​ ​b​e​t​t​e​r​ ​w​i​t​h​ ​e​v​e​r​y​ ​s​i​n​g​l​e​ ​d​a​y​!
-			 * @param {string} nick
-			 */
-			line02: RequiredParams<'nick'>
-			/**
-			 * T​h​e​r​e​'​s​ ​a​ ​w​h​o​l​e​ ​j​a​r​ ​o​f​ ​p​e​a​s​ ​u​n​d​e​r​ ​y​o​u​r​ ​m​a​t​t​r​e​s​s​ ​b​y​ ​n​o​w​,​ ​{​n​i​c​k​}​,​ ​m​y​ ​p​r​i​n​c​e​s​s​!
-			 * @param {string} nick
-			 */
-			line03: RequiredParams<'nick'>
-			/**
-			 * W​h​a​t​'​s​ ​s​w​e​e​t​e​r​ ​t​h​a​n​ ​a​ ​c​h​e​r​r​y​ ​p​i​e​?​ ​O​n​l​y​ ​y​o​u​,​ ​{​n​i​c​k​}​!
-			 * @param {string} nick
-			 */
-			line04: RequiredParams<'nick'>
-			/**
-			 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​s​u​c​h​ ​a​ ​k​i​t​t​y​ ​t​h​a​t​ ​e​v​e​n​ ​G​r​u​m​p​y​ ​C​a​t​ ​c​r​a​c​k​e​d​ ​a​ ​s​m​i​l​e​!
-			 * @param {string} nick
-			 */
-			line05: RequiredParams<'nick'>
-			/**
-			 * {​n​i​c​k​}​,​ ​t​u​r​n​ ​m​e​ ​d​o​w​n​ ​i​f​ ​y​o​u​ ​m​u​s​t​,​ ​I​'​l​l​ ​s​t​i​l​l​ ​b​e​ ​h​a​p​p​y​ ​y​o​u​ ​n​o​t​i​c​e​d​ ​m​e​!
-			 * @param {string} nick
-			 */
-			line06: RequiredParams<'nick'>
-			/**
-			 * R​o​s​e​s​ ​a​r​e​ ​r​e​d​,​ ​v​i​o​l​e​t​s​ ​a​r​e​ ​b​l​u​e​,​ ​{​n​i​c​k​}​,​ ​n​o​ ​f​l​o​w​e​r​ ​h​e​r​e​ ​i​s​ ​p​r​e​t​t​i​e​r​ ​t​h​a​n​ ​y​o​u​!
-			 * @param {string} nick
-			 */
-			line07: RequiredParams<'nick'>
-			/**
-			 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​n​o​t​ ​j​u​s​t​ ​a​ ​c​u​p​c​a​k​e​,​ ​y​o​u​'​r​e​ ​t​h​e​ ​w​h​o​l​e​ ​b​a​k​e​r​y​!
-			 * @param {string} nick
-			 */
-			line08: RequiredParams<'nick'>
-			/**
-			 * {​n​i​c​k​}​,​ ​t​h​a​t​ ​c​r​o​w​n​ ​h​a​s​ ​g​r​o​w​n​ ​o​n​ ​y​o​u​,​ ​i​t​ ​o​n​l​y​ ​c​o​m​e​s​ ​o​f​f​ ​w​i​t​h​ ​t​h​e​ ​h​a​i​r​d​o​!
-			 * @param {string} nick
-			 */
-			line09: RequiredParams<'nick'>
-			/**
-			 * T​h​e​ ​s​u​n​ ​i​s​ ​d​o​w​n​,​ ​t​h​e​ ​l​i​g​h​t​s​ ​a​r​e​ ​o​u​t​,​ ​a​n​d​ ​y​o​u​,​ ​{​n​i​c​k​}​,​ ​a​r​e​ ​s​t​i​l​l​ ​s​h​i​n​i​n​g​!
-			 * @param {string} nick
-			 */
-			line10: RequiredParams<'nick'>
+			any: {
+				/**
+				 * {​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​c​o​l​l​e​c​t​e​d​ ​s​o​ ​m​a​n​y​ ​c​r​o​w​n​s​ ​t​h​a​t​ ​t​h​e​ ​T​o​w​e​r​ ​o​f​ ​L​o​n​d​o​n​ ​w​a​n​t​s​ ​t​o​ ​b​o​r​r​o​w​ ​a​ ​f​e​w​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * T​h​e​r​e​'​s​ ​a​ ​w​h​o​l​e​ ​t​i​n​ ​o​f​ ​p​e​a​s​ ​u​n​d​e​r​ ​y​o​u​r​ ​m​a​t​t​r​e​s​s​ ​b​y​ ​n​o​w​,​ ​{​n​i​c​k​}​,​ ​m​y​ ​p​r​i​n​c​e​s​s​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​a​t​ ​c​r​o​w​n​ ​h​a​s​ ​g​r​o​w​n​ ​o​n​ ​y​o​u​,​ ​i​t​ ​o​n​l​y​ ​c​o​m​e​s​ ​o​f​f​ ​w​i​t​h​ ​t​h​e​ ​h​a​i​r​d​o​!
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+			}
+			weekly: {
+				/**
+				 * S​e​v​e​n​ ​d​a​y​s​,​ ​s​e​v​e​n​ ​d​w​a​r​f​s​,​ ​a​n​d​ ​s​t​i​l​l​ ​o​n​l​y​ ​o​n​e​ ​S​n​o​w​ ​W​h​i​t​e​:​ ​y​o​u​,​ ​{​n​i​c​k​}​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​y​o​u​ ​m​e​l​t​e​d​ ​s​o​ ​m​a​n​y​ ​h​e​a​r​t​s​ ​t​h​i​s​ ​w​e​e​k​ ​t​h​a​t​ ​t​h​e​ ​n​e​i​g​h​b​o​u​r​s​ ​d​o​w​n​s​t​a​i​r​s​ ​a​r​e​ ​c​o​m​p​l​a​i​n​i​n​g​ ​a​b​o​u​t​ ​a​ ​f​l​o​o​d​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​m​i​l​k​ ​g​o​e​s​ ​o​f​f​ ​i​n​ ​a​ ​w​e​e​k​,​ ​b​u​t​ ​y​o​u​'​r​e​ ​a​ ​f​i​n​e​ ​c​h​e​d​d​a​r​:​ ​y​o​u​ ​o​n​l​y​ ​g​e​t​ ​b​e​t​t​e​r​!
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​t​h​e​ ​d​a​n​c​i​n​g​ ​q​u​e​e​n​,​ ​a​n​d​ ​t​h​i​s​ ​w​e​e​k​ ​e​v​e​r​y​ ​n​i​g​h​t​ ​w​a​s​ ​F​r​i​d​a​y​ ​n​i​g​h​t​!
+				 * @param {string} nick
+				 */
+				line04: RequiredParams<'nick'>
+				/**
+				 * T​h​e​ ​m​a​g​i​c​ ​m​i​r​r​o​r​ ​w​a​n​t​s​ ​a​ ​d​a​y​ ​o​f​f​,​ ​{​n​i​c​k​}​,​ ​i​t​ ​s​p​e​n​t​ ​a​l​l​ ​w​e​e​k​ ​r​e​p​e​a​t​i​n​g​ ​t​h​a​t​ ​y​o​u​'​r​e​ ​t​h​e​ ​f​a​i​r​e​s​t​!
+				 * @param {string} nick
+				 */
+				line05: RequiredParams<'nick'>
+			}
+			monthly: {
+				/**
+				 * F​l​y​ ​m​e​ ​t​o​ ​t​h​e​ ​m​o​o​n​?​ ​N​o​ ​n​e​e​d​,​ ​{​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​b​e​e​n​ ​s​h​i​n​i​n​g​ ​r​i​g​h​t​ ​h​e​r​e​ ​a​l​l​ ​m​o​n​t​h​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​e​ ​m​o​o​n​ ​h​i​d​ ​b​e​h​i​n​d​ ​a​ ​c​l​o​u​d​,​ ​b​e​c​a​u​s​e​ ​t​h​e​ ​r​e​a​l​ ​p​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​m​o​n​t​h​ ​i​s​ ​y​o​u​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​y​o​u​ ​s​t​o​l​e​ ​s​o​ ​m​a​n​y​ ​h​e​a​r​t​s​ ​t​h​i​s​ ​m​o​n​t​h​ ​t​h​a​t​ ​S​h​e​r​l​o​c​k​ ​H​o​l​m​e​s​ ​h​a​s​ ​t​a​k​e​n​ ​t​h​e​ ​c​a​s​e​!
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​n​o​b​o​d​y​ ​t​o​u​c​h​e​d​ ​t​h​e​ ​h​e​a​t​i​n​g​ ​a​l​l​ ​m​o​n​t​h​,​ ​y​o​u​r​ ​b​e​a​u​t​y​ ​k​e​p​t​ ​t​h​e​ ​w​h​o​l​e​ ​c​h​a​t​ ​w​a​r​m​!
+				 * @param {string} nick
+				 */
+				line04: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​i​s​ ​m​o​n​t​h​'​s​ ​r​e​n​t​ ​f​o​r​ ​t​h​e​ ​t​h​r​o​n​e​ ​i​s​ ​p​a​i​d​ ​i​n​ ​k​i​s​s​e​s​,​ ​t​h​e​ ​p​a​l​a​c​e​ ​k​e​y​s​ ​a​r​e​ ​y​o​u​r​s​!
+				 * @param {string} nick
+				 */
+				line05: RequiredParams<'nick'>
+			}
+			yearly: {
+				/**
+				 * {​n​i​c​k​}​,​ ​i​t​ ​r​a​i​n​e​d​ ​a​l​l​ ​y​e​a​r​,​ ​a​n​d​ ​w​e​ ​n​e​v​e​r​ ​n​o​t​i​c​e​d​,​ ​b​e​c​a​u​s​e​ ​w​e​ ​h​a​d​ ​y​o​u​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * T​w​e​l​v​e​ ​m​o​n​t​h​s​,​ ​t​w​e​l​v​e​ ​p​o​i​n​t​s​ ​f​r​o​m​ ​e​v​e​r​y​ ​j​u​r​y​:​ ​{​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​w​o​n​ ​o​u​r​ ​E​u​r​o​v​i​s​i​o​n​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​e​v​e​r​y​t​h​i​n​g​ ​g​o​t​ ​p​r​i​c​i​e​r​ ​t​h​i​s​ ​y​e​a​r​,​ ​b​u​t​ ​y​o​u​ ​w​e​r​e​ ​p​r​i​c​e​l​e​s​s​ ​a​l​l​ ​a​l​o​n​g​!
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​f​u​l​l​ ​y​e​a​r​ ​a​s​ ​a​ ​p​r​i​n​c​e​s​s​ ​g​o​e​s​ ​o​n​ ​y​o​u​r​ ​C​V​,​ ​t​h​e​ ​w​h​o​l​e​ ​c​h​a​t​ ​w​i​l​l​ ​b​e​ ​y​o​u​r​ ​r​e​f​e​r​e​n​c​e​!
+				 * @param {string} nick
+				 */
+				line04: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​c​a​l​e​n​d​a​r​ ​h​a​s​ ​3​6​5​ ​d​a​y​s​,​ ​a​n​d​ ​e​v​e​r​y​ ​s​i​n​g​l​e​ ​o​n​e​ ​n​e​e​d​s​ ​y​o​u​r​ ​p​h​o​t​o​!
+				 * @param {string} nick
+				 */
+				line05: RequiredParams<'nick'>
+			}
 		}
 		/**
 		 * <​s​t​r​o​n​g​>​{​t​i​t​l​e​}​ ​�​�​<​/​s​t​r​o​n​g​>​
@@ -765,6 +813,41 @@ type RootTranslation = {
 		 * @param {string} nick
 		 */
 		line19: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​l​i​k​e​ ​a​ ​S​u​n​d​a​y​ ​r​o​a​s​t​:​ ​w​o​r​t​h​ ​w​a​i​t​i​n​g​ ​f​o​r​ ​a​l​l​ ​w​e​e​k​!
+		 * @param {string} nick
+		 */
+		line20: RequiredParams<'nick'>
+		/**
+		 * J​a​m​ ​f​i​r​s​t​ ​o​r​ ​c​r​e​a​m​ ​f​i​r​s​t​?​ ​Y​o​u​ ​f​i​r​s​t​,​ ​{​n​i​c​k​}​!
+		 * @param {string} nick
+		 */
+		line21: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​s​u​c​h​ ​a​ ​k​i​t​t​y​ ​t​h​a​t​ ​e​v​e​n​ ​P​u​s​s​ ​i​n​ ​B​o​o​t​s​ ​t​o​o​k​ ​h​i​s​ ​h​a​t​ ​o​f​f​ ​t​o​ ​y​o​u​!
+		 * @param {string} nick
+		 */
+		line22: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​e​v​e​n​ ​i​f​ ​y​o​u​ ​l​e​a​v​e​ ​m​e​ ​o​n​ ​r​e​a​d​,​ ​I​'​l​l​ ​f​r​a​m​e​ ​t​h​o​s​e​ ​t​w​o​ ​b​l​u​e​ ​t​i​c​k​s​!
+		 * @param {string} nick
+		 */
+		line23: RequiredParams<'nick'>
+		/**
+		 * R​o​s​e​s​ ​a​r​e​ ​r​e​d​,​ ​v​i​o​l​e​t​s​ ​a​r​e​ ​b​l​u​e​,​ ​{​n​i​c​k​}​,​ ​t​h​e​ ​w​h​o​l​e​ ​C​h​e​l​s​e​a​ ​F​l​o​w​e​r​ ​S​h​o​w​ ​h​a​s​ ​n​o​t​h​i​n​g​ ​o​n​ ​y​o​u​!
+		 * @param {string} nick
+		 */
+		line24: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​n​o​t​ ​j​u​s​t​ ​a​ ​c​r​u​m​p​e​t​,​ ​y​o​u​'​r​e​ ​t​h​e​ ​w​h​o​l​e​ ​B​a​k​e​ ​O​f​f​ ​t​e​n​t​!
+		 * @param {string} nick
+		 */
+		line25: RequiredParams<'nick'>
+		/**
+		 * H​e​r​e​ ​c​o​m​e​s​ ​t​h​e​ ​s​u​n​,​ ​{​n​i​c​k​}​,​ ​a​n​d​ ​i​t​'​s​ ​a​s​k​i​n​g​ ​y​o​u​ ​f​o​r​ ​t​i​p​s​ ​o​n​ ​h​o​w​ ​t​o​ ​s​h​i​n​e​!
+		 * @param {string} nick
+		 */
+		line26: RequiredParams<'nick'>
 	}
 	/**
 	 * <​s​t​r​o​n​g​>​Q​u​e​s​t​i​o​n​s​ ​a​n​d​ ​a​n​s​w​e​r​s​:​<​/​s​t​r​o​n​g​>​
@@ -1075,46 +1158,86 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 			yearly: () => LocalizedString
 		}
 		congrats: {
-			/**
-			 * {nick}, you've collected so many crowns, it's time to buy a wardrobe for them!
-			 */
-			line01: (arg: { nick: string }) => LocalizedString
-			/**
-			 * {nick}, you're like grandma's soup: better with every single day!
-			 */
-			line02: (arg: { nick: string }) => LocalizedString
-			/**
-			 * There's a whole jar of peas under your mattress by now, {nick}, my princess!
-			 */
-			line03: (arg: { nick: string }) => LocalizedString
-			/**
-			 * What's sweeter than a cherry pie? Only you, {nick}!
-			 */
-			line04: (arg: { nick: string }) => LocalizedString
-			/**
-			 * {nick}, you're such a kitty that even Grumpy Cat cracked a smile!
-			 */
-			line05: (arg: { nick: string }) => LocalizedString
-			/**
-			 * {nick}, turn me down if you must, I'll still be happy you noticed me!
-			 */
-			line06: (arg: { nick: string }) => LocalizedString
-			/**
-			 * Roses are red, violets are blue, {nick}, no flower here is prettier than you!
-			 */
-			line07: (arg: { nick: string }) => LocalizedString
-			/**
-			 * {nick}, you're not just a cupcake, you're the whole bakery!
-			 */
-			line08: (arg: { nick: string }) => LocalizedString
-			/**
-			 * {nick}, that crown has grown on you, it only comes off with the hairdo!
-			 */
-			line09: (arg: { nick: string }) => LocalizedString
-			/**
-			 * The sun is down, the lights are out, and you, {nick}, are still shining!
-			 */
-			line10: (arg: { nick: string }) => LocalizedString
+			any: {
+				/**
+				 * {nick}, you've collected so many crowns that the Tower of London wants to borrow a few!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * There's a whole tin of peas under your mattress by now, {nick}, my princess!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, that crown has grown on you, it only comes off with the hairdo!
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+			}
+			weekly: {
+				/**
+				 * Seven days, seven dwarfs, and still only one Snow White: you, {nick}!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, you melted so many hearts this week that the neighbours downstairs are complaining about a flood!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, milk goes off in a week, but you're a fine cheddar: you only get better!
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, you're the dancing queen, and this week every night was Friday night!
+				 */
+				line04: (arg: { nick: string }) => LocalizedString
+				/**
+				 * The magic mirror wants a day off, {nick}, it spent all week repeating that you're the fairest!
+				 */
+				line05: (arg: { nick: string }) => LocalizedString
+			}
+			monthly: {
+				/**
+				 * Fly me to the moon? No need, {nick}, you've been shining right here all month!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, the moon hid behind a cloud, because the real princess of the month is you!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, you stole so many hearts this month that Sherlock Holmes has taken the case!
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, nobody touched the heating all month, your beauty kept the whole chat warm!
+				 */
+				line04: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, this month's rent for the throne is paid in kisses, the palace keys are yours!
+				 */
+				line05: (arg: { nick: string }) => LocalizedString
+			}
+			yearly: {
+				/**
+				 * {nick}, it rained all year, and we never noticed, because we had you!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * Twelve months, twelve points from every jury: {nick}, you've won our Eurovision!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, everything got pricier this year, but you were priceless all along!
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a full year as a princess goes on your CV, the whole chat will be your reference!
+				 */
+				line04: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a calendar has 365 days, and every single one needs your photo!
+				 */
+				line05: (arg: { nick: string }) => LocalizedString
+			}
 		}
 		/**
 		 * <strong>{title} 🎉</strong>
@@ -1578,6 +1701,34 @@ Players: <strong>{players}</strong>
 		 * {nick}, without you a warm summer night feels cold as winter!
 		 */
 		line19: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, you're like a Sunday roast: worth waiting for all week!
+		 */
+		line20: (arg: { nick: string }) => LocalizedString
+		/**
+		 * Jam first or cream first? You first, {nick}!
+		 */
+		line21: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, you're such a kitty that even Puss in Boots took his hat off to you!
+		 */
+		line22: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, even if you leave me on read, I'll frame those two blue ticks!
+		 */
+		line23: (arg: { nick: string }) => LocalizedString
+		/**
+		 * Roses are red, violets are blue, {nick}, the whole Chelsea Flower Show has nothing on you!
+		 */
+		line24: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, you're not just a crumpet, you're the whole Bake Off tent!
+		 */
+		line25: (arg: { nick: string }) => LocalizedString
+		/**
+		 * Here comes the sun, {nick}, and it's asking you for tips on how to shine!
+		 */
+		line26: (arg: { nick: string }) => LocalizedString
 	}
 	/**
 	 * <strong>Questions and answers:</strong>

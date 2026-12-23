@@ -64,18 +64,27 @@ export const renderResetLoopStatus = (
     });
 };
 
-const congratsOrder = [
+const anyPeriodCongrats = ['line01', 'line02', 'line03'] as const;
+const periodCongrats = [
     'line01',
     'line02',
     'line03',
     'line04',
-    'line05',
-    'line06',
-    'line07',
-    'line08',
-    'line09',
-    'line10'
+    'line05'
 ] as const;
+
+const getLoopCongrats = (
+    nick: string,
+    period: ResetLoopSchedule['period'],
+    locale: AppLocale
+) => {
+    const LL = getMessages(locale).resetLoop.congrats;
+
+    return [
+        ...anyPeriodCongrats.map(line => LL.any[line]({ nick })),
+        ...periodCongrats.map(line => LL[period][line]({ nick }))
+    ];
+};
 
 export const renderLoopResetAnnouncement = (
     input: {
@@ -94,13 +103,14 @@ export const renderLoopResetAnnouncement = (
     });
     const names = winners.map(({ player }) => escapeHtml(player.displayName));
     // Lines speak to one person, so on a tie every winner gets a different one.
-    const firstLine = randomInt(0, congratsOrder.length - 1);
+    const firstLine = randomInt(
+        0,
+        anyPeriodCongrats.length + periodCongrats.length - 1
+    );
     const congrats = names.map((nick, index) => {
-        const line =
-            congratsOrder[(firstLine + index) % congratsOrder.length] ??
-            'line01';
+        const lines = getLoopCongrats(nick, period, locale);
 
-        return `${LL.congrats[line]({ nick })} ❤️`;
+        return `${lines[(firstLine + index) % lines.length]} ❤️`;
     });
 
     return LL.done({

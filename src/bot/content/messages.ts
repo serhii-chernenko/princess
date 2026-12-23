@@ -47,7 +47,14 @@ const congratsOrder = [
     'line16',
     'line17',
     'line18',
-    'line19'
+    'line19',
+    'line20',
+    'line21',
+    'line22',
+    'line23',
+    'line24',
+    'line25',
+    'line26'
 ] as const;
 
 export const releaseGroupOrder = [
