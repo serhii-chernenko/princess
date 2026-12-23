@@ -210,40 +210,55 @@ type RootTranslation = {
 		}
 		congrats: {
 			/**
-			 * A​l​l​ ​t​h​i​s​ ​t​i​m​e​ ​t​h​e​ ​c​r​o​w​n​ ​w​a​s​ ​l​o​o​k​i​n​g​ ​f​o​r​ ​i​t​s​ ​p​e​r​f​e​c​t​ ​m​a​t​c​h​,​ ​a​n​d​ ​h​e​r​e​ ​i​t​ ​i​s​:​ ​{​n​i​c​k​}​!
+			 * {​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​c​o​l​l​e​c​t​e​d​ ​s​o​ ​m​a​n​y​ ​c​r​o​w​n​s​,​ ​i​t​'​s​ ​t​i​m​e​ ​t​o​ ​b​u​y​ ​a​ ​w​a​r​d​r​o​b​e​ ​f​o​r​ ​t​h​e​m​!
 			 * @param {string} nick
 			 */
 			line01: RequiredParams<'nick'>
 			/**
-			 * F​a​n​f​a​r​e​s​,​ ​c​o​n​f​e​t​t​i​ ​a​n​d​ ​t​h​e​ ​r​e​d​ ​c​a​r​p​e​t​!​ ​M​a​k​e​ ​w​a​y​ ​f​o​r​ ​r​o​y​a​l​t​y​:​ ​{​n​i​c​k​}​!
+			 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​l​i​k​e​ ​g​r​a​n​d​m​a​'​s​ ​s​o​u​p​:​ ​b​e​t​t​e​r​ ​w​i​t​h​ ​e​v​e​r​y​ ​s​i​n​g​l​e​ ​d​a​y​!
 			 * @param {string} nick
 			 */
 			line02: RequiredParams<'nick'>
 			/**
-			 * M​i​r​r​o​r​,​ ​m​i​r​r​o​r​ ​o​n​ ​t​h​e​ ​w​a​l​l​,​ ​w​h​o​ ​i​s​ ​t​h​e​ ​f​a​i​r​e​s​t​ ​o​f​ ​t​h​e​m​ ​a​l​l​?​ ​T​h​e​ ​m​i​r​r​o​r​ ​d​i​d​ ​n​o​t​ ​e​v​e​n​ ​b​l​i​n​k​:​ ​{​n​i​c​k​}​!
+			 * T​h​e​r​e​'​s​ ​a​ ​w​h​o​l​e​ ​j​a​r​ ​o​f​ ​p​e​a​s​ ​u​n​d​e​r​ ​y​o​u​r​ ​m​a​t​t​r​e​s​s​ ​b​y​ ​n​o​w​,​ ​{​n​i​c​k​}​,​ ​m​y​ ​p​r​i​n​c​e​s​s​!
 			 * @param {string} nick
 			 */
 			line03: RequiredParams<'nick'>
 			/**
-			 * T​o​n​i​g​h​t​ ​e​v​e​n​ ​t​h​e​ ​s​t​a​r​s​ ​l​i​n​e​ ​u​p​ ​t​o​ ​s​p​e​l​l​ ​{​n​i​c​k​}​!
+			 * W​h​a​t​'​s​ ​s​w​e​e​t​e​r​ ​t​h​a​n​ ​a​ ​c​h​e​r​r​y​ ​p​i​e​?​ ​O​n​l​y​ ​y​o​u​,​ ​{​n​i​c​k​}​!
 			 * @param {string} nick
 			 */
 			line04: RequiredParams<'nick'>
 			/**
-			 * F​i​r​e​w​o​r​k​s​,​ ​c​h​a​m​p​a​g​n​e​ ​a​n​d​ ​a​ ​s​t​a​n​d​i​n​g​ ​o​v​a​t​i​o​n​ ​f​o​r​ ​{​n​i​c​k​}​!
+			 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​s​u​c​h​ ​a​ ​k​i​t​t​y​ ​t​h​a​t​ ​e​v​e​n​ ​G​r​u​m​p​y​ ​C​a​t​ ​c​r​a​c​k​e​d​ ​a​ ​s​m​i​l​e​!
 			 * @param {string} nick
 			 */
 			line05: RequiredParams<'nick'>
 			/**
-			 * T​h​e​ ​d​r​a​g​o​n​s​ ​a​r​e​ ​d​e​f​e​a​t​e​d​,​ ​t​h​e​ ​p​e​a​ ​i​s​ ​f​o​u​n​d​ ​a​n​d​ ​t​h​e​ ​c​r​o​w​n​ ​i​s​ ​a​w​a​r​d​e​d​.​ ​C​o​n​g​r​a​t​u​l​a​t​i​o​n​s​,​ ​{​n​i​c​k​}​!
+			 * {​n​i​c​k​}​,​ ​t​u​r​n​ ​m​e​ ​d​o​w​n​ ​i​f​ ​y​o​u​ ​m​u​s​t​,​ ​I​'​l​l​ ​s​t​i​l​l​ ​b​e​ ​h​a​p​p​y​ ​y​o​u​ ​n​o​t​i​c​e​d​ ​m​e​!
 			 * @param {string} nick
 			 */
 			line06: RequiredParams<'nick'>
 			/**
-			 * F​o​r​ ​b​e​a​u​t​y​,​ ​c​h​a​r​i​s​m​a​ ​a​n​d​ ​o​u​t​r​a​g​e​o​u​s​ ​l​u​c​k​,​ ​t​h​e​ ​h​i​g​h​e​s​t​ ​a​w​a​r​d​ ​o​f​ ​t​h​e​ ​k​i​n​g​d​o​m​ ​g​o​e​s​ ​t​o​ ​{​n​i​c​k​}​!
+			 * R​o​s​e​s​ ​a​r​e​ ​r​e​d​,​ ​v​i​o​l​e​t​s​ ​a​r​e​ ​b​l​u​e​,​ ​{​n​i​c​k​}​,​ ​n​o​ ​f​l​o​w​e​r​ ​h​e​r​e​ ​i​s​ ​p​r​e​t​t​i​e​r​ ​t​h​a​n​ ​y​o​u​!
 			 * @param {string} nick
 			 */
 			line07: RequiredParams<'nick'>
+			/**
+			 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​n​o​t​ ​j​u​s​t​ ​a​ ​c​u​p​c​a​k​e​,​ ​y​o​u​'​r​e​ ​t​h​e​ ​w​h​o​l​e​ ​b​a​k​e​r​y​!
+			 * @param {string} nick
+			 */
+			line08: RequiredParams<'nick'>
+			/**
+			 * {​n​i​c​k​}​,​ ​t​h​a​t​ ​c​r​o​w​n​ ​h​a​s​ ​g​r​o​w​n​ ​o​n​ ​y​o​u​,​ ​i​t​ ​o​n​l​y​ ​c​o​m​e​s​ ​o​f​f​ ​w​i​t​h​ ​t​h​e​ ​h​a​i​r​d​o​!
+			 * @param {string} nick
+			 */
+			line09: RequiredParams<'nick'>
+			/**
+			 * T​h​e​ ​s​u​n​ ​i​s​ ​d​o​w​n​,​ ​t​h​e​ ​l​i​g​h​t​s​ ​a​r​e​ ​o​u​t​,​ ​a​n​d​ ​y​o​u​,​ ​{​n​i​c​k​}​,​ ​a​r​e​ ​s​t​i​l​l​ ​s​h​i​n​i​n​g​!
+			 * @param {string} nick
+			 */
+			line10: RequiredParams<'nick'>
 		}
 		/**
 		 * <​s​t​r​o​n​g​>​{​t​i​t​l​e​}​ ​�​�​<​/​s​t​r​o​n​g​>​
@@ -252,7 +267,7 @@ type RootTranslation = {
 	​
 	​�​�​ ​<​s​t​r​o​n​g​>​{​w​i​n​n​e​r​}​<​/​s​t​r​o​n​g​>​
 	​
-	​<​e​m​>​{​c​o​n​g​r​a​t​s​}​ ​❤​️​<​/​e​m​>​
+	​<​e​m​>​{​c​o​n​g​r​a​t​s​}​<​/​e​m​>​
 	​
 	​<​s​t​r​o​n​g​>​R​e​s​u​l​t​s​ ​�​�​<​/​s​t​r​o​n​g​>​
 	​{​t​o​p​}​
@@ -1061,33 +1076,45 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 		}
 		congrats: {
 			/**
-			 * All this time the crown was looking for its perfect match, and here it is: {nick}!
+			 * {nick}, you've collected so many crowns, it's time to buy a wardrobe for them!
 			 */
 			line01: (arg: { nick: string }) => LocalizedString
 			/**
-			 * Fanfares, confetti and the red carpet! Make way for royalty: {nick}!
+			 * {nick}, you're like grandma's soup: better with every single day!
 			 */
 			line02: (arg: { nick: string }) => LocalizedString
 			/**
-			 * Mirror, mirror on the wall, who is the fairest of them all? The mirror did not even blink: {nick}!
+			 * There's a whole jar of peas under your mattress by now, {nick}, my princess!
 			 */
 			line03: (arg: { nick: string }) => LocalizedString
 			/**
-			 * Tonight even the stars line up to spell {nick}!
+			 * What's sweeter than a cherry pie? Only you, {nick}!
 			 */
 			line04: (arg: { nick: string }) => LocalizedString
 			/**
-			 * Fireworks, champagne and a standing ovation for {nick}!
+			 * {nick}, you're such a kitty that even Grumpy Cat cracked a smile!
 			 */
 			line05: (arg: { nick: string }) => LocalizedString
 			/**
-			 * The dragons are defeated, the pea is found and the crown is awarded. Congratulations, {nick}!
+			 * {nick}, turn me down if you must, I'll still be happy you noticed me!
 			 */
 			line06: (arg: { nick: string }) => LocalizedString
 			/**
-			 * For beauty, charisma and outrageous luck, the highest award of the kingdom goes to {nick}!
+			 * Roses are red, violets are blue, {nick}, no flower here is prettier than you!
 			 */
 			line07: (arg: { nick: string }) => LocalizedString
+			/**
+			 * {nick}, you're not just a cupcake, you're the whole bakery!
+			 */
+			line08: (arg: { nick: string }) => LocalizedString
+			/**
+			 * {nick}, that crown has grown on you, it only comes off with the hairdo!
+			 */
+			line09: (arg: { nick: string }) => LocalizedString
+			/**
+			 * The sun is down, the lights are out, and you, {nick}, are still shining!
+			 */
+			line10: (arg: { nick: string }) => LocalizedString
 		}
 		/**
 		 * <strong>{title} 🎉</strong>
@@ -1096,7 +1123,7 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 
 	👸 <strong>{winner}</strong>
 
-	<em>{congrats} ❤️</em>
+	<em>{congrats}</em>
 
 	<strong>Results 👑</strong>
 	{top}

@@ -71,7 +71,10 @@ const congratsOrder = [
     'line04',
     'line05',
     'line06',
-    'line07'
+    'line07',
+    'line08',
+    'line09',
+    'line10'
 ] as const;
 
 export const renderLoopResetAnnouncement = (
@@ -89,11 +92,16 @@ export const renderLoopResetAnnouncement = (
     const winners = input.standings.filter(({ member }) => {
         return member.score === topScore;
     });
-    const winner = winners
-        .map(({ player }) => escapeHtml(player.displayName))
-        .join(', ');
-    const congratsLine =
-        congratsOrder[randomInt(0, congratsOrder.length - 1)] ?? 'line01';
+    const names = winners.map(({ player }) => escapeHtml(player.displayName));
+    // Lines speak to one person, so on a tie every winner gets a different one.
+    const firstLine = randomInt(0, congratsOrder.length - 1);
+    const congrats = names.map((nick, index) => {
+        const line =
+            congratsOrder[(firstLine + index) % congratsOrder.length] ??
+            'line01';
+
+        return `${LL.congrats[line]({ nick })} ❤️`;
+    });
 
     return LL.done({
         title: LL.doneTitle[period](),
@@ -101,8 +109,8 @@ export const renderLoopResetAnnouncement = (
             winners.length > 1
                 ? LL.winnersTitle[period]()
                 : LL.winnerTitle[period](),
-        winner,
-        congrats: LL.congrats[congratsLine]({ nick: winner }),
+        winner: names.join(', '),
+        congrats: congrats.join('\n'),
         top: formatTopList(input.standings),
         date: formatResetDate(
             getNextResetAt(input.schedule, input.now),

@@ -149,14 +149,15 @@ test('the results congratulate the winner, or every winner on a tie', () => {
     assert.match(single, /<em>[^<]*&lt;Ann&gt;[^<]*❤️<\/em>/);
     assert.match(single, /1 січня 2027 р\.\n/);
     assert.doesNotMatch(single, /\.\./);
-    assert.match(
-        render([
-            ['Ann', 3],
-            ['Eve', 3],
-            ['Kate', 1]
-        ]),
-        /Принцески року:\n\n👸 <strong>Ann, Eve<\/strong>/
-    );
+
+    const tie = render([
+        ['Ann', 3],
+        ['Eve', 3],
+        ['Kate', 1]
+    ]);
+
+    assert.match(tie, /Принцески року:\n\n👸 <strong>Ann, Eve<\/strong>/);
+    assert.match(tie, /<em>[^<\n]*Ann[^<\n]*❤️\n[^<\n]*Eve[^<\n]*❤️<\/em>/);
 });
 
 test('the ten-minute cron resets due loops, never on previews, and a failure does not block releases', async () => {
