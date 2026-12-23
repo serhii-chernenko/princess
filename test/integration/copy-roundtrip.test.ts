@@ -327,4 +327,31 @@ describe('production to preview export and import round trip', () => {
             }
         }
     );
+
+    it(
+        'imports into a preview that has an extra nullable column',
+        { skip: !wranglerRunnable },
+        async () => {
+            executeLocal(destination, {
+                command: 'ALTER TABLE channels ADD preview_only text;'
+            });
+            wipeApplicationTables(destination);
+
+            for (const table of copiedTablesInInsertOrder) {
+                executeLocal(destination, {
+                    file: exportedSqlPaths[table] ?? ''
+                });
+            }
+
+            const harness = await createD1Harness({
+                persistDirectory: destination.proxyPersistDirectory
+            });
+
+            try {
+                assert.deepEqual(await countTables(harness), sourceCounts);
+            } finally {
+                await harness.dispose();
+            }
+        }
+    );
 });
