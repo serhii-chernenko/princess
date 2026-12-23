@@ -141,7 +141,7 @@ Use this to test with realistic data. Direction is hard-coded: production to pre
 6. Imports parent-first: `players`, `channels`, `channel_members`, `vote_wins`.
 7. Verifies preview row counts equal production counts.
 
-`telegram_updates`, `release_announcements` and `channel_snapshots` are not copied.
+`telegram_updates`, `release_announcements`, `channel_snapshots` and `proposal_requests` are not copied.
 
 ### Prerequisites
 
@@ -156,6 +156,8 @@ pnpm db:copy:production-to-preview --confirm-overwrite-preview
 ```
 
 Without the flag the script refuses to run.
+
+While an open PR has a migration that is not in production yet, preview is ahead and the copy refuses to run. Add `--allow-preview-ahead` to copy anyway. It accepts only extra preview migrations on top of all the production ones, and it is safe only while those migrations are additive.
 
 ### Verify
 
@@ -177,9 +179,12 @@ Counts must match between preview and production (the script also checks this it
 
 ### GitHub workflow alternative
 
-Workflow `Copy Production Data to Preview` (`.github/workflows/copy-production-to-preview.yml`) runs from the Actions tab on `main`. It asks for the confirmation text `OVERWRITE PREVIEW`.
+Workflow `Copy Production Data to Preview` (`.github/workflows/copy-production-to-preview.yml`) runs on `main`:
 
-It needs a GitHub environment named `preview`, which is NOT configured yet:
+- Every Monday at 05:00 Europe/Warsaw. It overwrites everything in preview, including data created while testing. If the migrations differ, the run succeeds with a `Copy skipped` notice and preview stays as it is. GitHub can start scheduled runs late, and disables the schedule after 60 days without repository activity.
+- By hand from the Actions tab. It asks for the confirmation text `OVERWRITE PREVIEW` and fails if the migrations differ.
+
+It needs a GitHub environment named `preview`. Both kinds of run fail until it has these values:
 
 | Kind     | Name                             |
 | -------- | -------------------------------- |
@@ -188,7 +193,7 @@ It needs a GitHub environment named `preview`, which is NOT configured yet:
 | Variable | `CLOUDFLARE_DATABASE_ID`         |
 | Variable | `CLOUDFLARE_PREVIEW_DATABASE_ID` |
 
-The token needs D1 edit access on the account. Until this is set up, use the local command.
+The token needs D1 edit access on the account. Until this is set up, use the local command. Restrict the environment to `main`. If you add required reviewers, each scheduled run waits for an approval.
 
 ### Privacy
 

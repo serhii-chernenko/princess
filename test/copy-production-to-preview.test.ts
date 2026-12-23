@@ -16,6 +16,7 @@ import {
     getPreviewImportArguments,
     getExportArguments,
     getWipeOrder,
+    MigrationMismatchError,
     migrationsTableName,
     parseChangedRows,
     parseCopyArguments,
@@ -154,13 +155,15 @@ const createFakeRunner = (options: FakeOptions = {}) => {
 test('copy arguments require the explicit overwrite confirmation flag', () => {
     assert.deepEqual(parseCopyArguments(['--confirm-overwrite-preview']), {
         confirmOverwritePreview: true,
-        allowPreviewAhead: false
+        allowPreviewAhead: false,
+        skipOnMigrationMismatch: false
     });
     assert.deepEqual(
         parseCopyArguments(['--', '--confirm-overwrite-preview']),
         {
             confirmOverwritePreview: true,
-            allowPreviewAhead: false
+            allowPreviewAhead: false,
+            skipOnMigrationMismatch: false
         }
     );
     assert.throws(() => {
@@ -393,7 +396,7 @@ test('allow-preview-ahead copies only when production migrations are a prefix of
     assert.equal(copyWith(['a', 'b', 'c'], true).counts.players, 3);
     assert.throws(() => {
         copyWith(['a', 'b', 'c'], false);
-    }, /do not match production/);
+    }, MigrationMismatchError);
     assert.throws(() => {
         copyWith(['a'], true);
     }, /do not match production/);
