@@ -61,15 +61,15 @@ const en: BaseTranslation = {
             weekly: {
                 line01: `{nick:string}, all week long the crown only had eyes for you!`,
                 line02: `{nick:string}, you melted so many hearts this week that the neighbours downstairs are complaining about a flood!`,
-                line03: `{nick:string}, after a week like that you deserve breakfast in bed and a carriage to work!`,
+                line03: `{nick:string}, you enchanted this chat so well this week that the magic wand wants to be your apprentice!`,
                 line04: `{nick:string}, it took you one week to make everyone fall for you, even the ones who only came to read the chat!`,
                 line05: `The magic mirror wants a day off, {nick:string}, it spent all week repeating that you're the fairest!`
             },
             monthly: {
                 line01: `Fly me to the moon? No need, {nick:string}, you've been shining right here all month!`,
                 line02: `{nick:string}, after a month together the throne is so used to you that it won't let anyone else sit down!`,
-                line03: `{nick:string}, after a month like that everyone in this chat owes you a box of chocolates!`,
-                line04: `{nick:string}, we could have left the heating off all month, your smile keeps us warm anyway!`,
+                line03: `{nick:string}, we spent all month looking for something to pick on, and ended up picking you as our princess!`,
+                line04: `{nick:string}, the storytellers filled every notebook writing about you this month and ran out to buy more!`,
                 line05: `{nick:string}, this month's rent for the throne is paid in kisses, the palace keys are yours!`
             },
             yearly: {

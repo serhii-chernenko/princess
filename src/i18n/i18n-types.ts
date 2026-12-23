@@ -238,7 +238,7 @@ type RootTranslation = {
 				 */
 				line02: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​a​f​t​e​r​ ​a​ ​w​e​e​k​ ​l​i​k​e​ ​t​h​a​t​ ​y​o​u​ ​d​e​s​e​r​v​e​ ​b​r​e​a​k​f​a​s​t​ ​i​n​ ​b​e​d​ ​a​n​d​ ​a​ ​c​a​r​r​i​a​g​e​ ​t​o​ ​w​o​r​k​!
+				 * {​n​i​c​k​}​,​ ​y​o​u​ ​e​n​c​h​a​n​t​e​d​ ​t​h​i​s​ ​c​h​a​t​ ​s​o​ ​w​e​l​l​ ​t​h​i​s​ ​w​e​e​k​ ​t​h​a​t​ ​t​h​e​ ​m​a​g​i​c​ ​w​a​n​d​ ​w​a​n​t​s​ ​t​o​ ​b​e​ ​y​o​u​r​ ​a​p​p​r​e​n​t​i​c​e​!
 				 * @param {string} nick
 				 */
 				line03: RequiredParams<'nick'>
@@ -265,12 +265,12 @@ type RootTranslation = {
 				 */
 				line02: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​a​f​t​e​r​ ​a​ ​m​o​n​t​h​ ​l​i​k​e​ ​t​h​a​t​ ​e​v​e​r​y​o​n​e​ ​i​n​ ​t​h​i​s​ ​c​h​a​t​ ​o​w​e​s​ ​y​o​u​ ​a​ ​b​o​x​ ​o​f​ ​c​h​o​c​o​l​a​t​e​s​!
+				 * {​n​i​c​k​}​,​ ​w​e​ ​s​p​e​n​t​ ​a​l​l​ ​m​o​n​t​h​ ​l​o​o​k​i​n​g​ ​f​o​r​ ​s​o​m​e​t​h​i​n​g​ ​t​o​ ​p​i​c​k​ ​o​n​,​ ​a​n​d​ ​e​n​d​e​d​ ​u​p​ ​p​i​c​k​i​n​g​ ​y​o​u​ ​a​s​ ​o​u​r​ ​p​r​i​n​c​e​s​s​!
 				 * @param {string} nick
 				 */
 				line03: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​w​e​ ​c​o​u​l​d​ ​h​a​v​e​ ​l​e​f​t​ ​t​h​e​ ​h​e​a​t​i​n​g​ ​o​f​f​ ​a​l​l​ ​m​o​n​t​h​,​ ​y​o​u​r​ ​s​m​i​l​e​ ​k​e​e​p​s​ ​u​s​ ​w​a​r​m​ ​a​n​y​w​a​y​!
+				 * {​n​i​c​k​}​,​ ​t​h​e​ ​s​t​o​r​y​t​e​l​l​e​r​s​ ​f​i​l​l​e​d​ ​e​v​e​r​y​ ​n​o​t​e​b​o​o​k​ ​w​r​i​t​i​n​g​ ​a​b​o​u​t​ ​y​o​u​ ​t​h​i​s​ ​m​o​n​t​h​ ​a​n​d​ ​r​a​n​ ​o​u​t​ ​t​o​ ​b​u​y​ ​m​o​r​e​!
 				 * @param {string} nick
 				 */
 				line04: RequiredParams<'nick'>
@@ -1182,7 +1182,7 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 */
 				line02: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, after a week like that you deserve breakfast in bed and a carriage to work!
+				 * {nick}, you enchanted this chat so well this week that the magic wand wants to be your apprentice!
 				 */
 				line03: (arg: { nick: string }) => LocalizedString
 				/**
@@ -1204,11 +1204,11 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 */
 				line02: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, after a month like that everyone in this chat owes you a box of chocolates!
+				 * {nick}, we spent all month looking for something to pick on, and ended up picking you as our princess!
 				 */
 				line03: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, we could have left the heating off all month, your smile keeps us warm anyway!
+				 * {nick}, the storytellers filled every notebook writing about you this month and ran out to buy more!
 				 */
 				line04: (arg: { nick: string }) => LocalizedString
 				/**
