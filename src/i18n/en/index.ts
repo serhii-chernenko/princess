@@ -59,17 +59,17 @@ const en: BaseTranslation = {
                 line03: `{nick:string}, that crown has grown on you, it only comes off with the hairdo!`
             },
             weekly: {
-                line01: `Seven days, seven dwarfs, and still only one Snow White: you, {nick:string}!`,
+                line01: `{nick:string}, all week long the crown only had eyes for you!`,
                 line02: `{nick:string}, you melted so many hearts this week that the neighbours downstairs are complaining about a flood!`,
-                line03: `{nick:string}, milk goes off in a week, but you're a fine cheddar: you only get better!`,
-                line04: `{nick:string}, you're the dancing queen, and this week every night was Friday night!`,
+                line03: `{nick:string}, after a week like that you deserve breakfast in bed and a carriage to work!`,
+                line04: `{nick:string}, it took you one week to make everyone fall for you, even the ones who only came to read the chat!`,
                 line05: `The magic mirror wants a day off, {nick:string}, it spent all week repeating that you're the fairest!`
             },
             monthly: {
                 line01: `Fly me to the moon? No need, {nick:string}, you've been shining right here all month!`,
-                line02: `{nick:string}, the moon hid behind a cloud, because the real princess of the month is you!`,
-                line03: `{nick:string}, you stole so many hearts this month that Sherlock Holmes has taken the case!`,
-                line04: `{nick:string}, nobody touched the heating all month, your beauty kept the whole chat warm!`,
+                line02: `{nick:string}, after a month together the throne is so used to you that it won't let anyone else sit down!`,
+                line03: `{nick:string}, after a month like that everyone in this chat owes you a box of chocolates!`,
+                line04: `{nick:string}, we could have left the heating off all month, your smile keeps us warm anyway!`,
                 line05: `{nick:string}, this month's rent for the throne is paid in kisses, the palace keys are yours!`
             },
             yearly: {

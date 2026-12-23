@@ -228,7 +228,7 @@ type RootTranslation = {
 			}
 			weekly: {
 				/**
-				 * S​e​v​e​n​ ​d​a​y​s​,​ ​s​e​v​e​n​ ​d​w​a​r​f​s​,​ ​a​n​d​ ​s​t​i​l​l​ ​o​n​l​y​ ​o​n​e​ ​S​n​o​w​ ​W​h​i​t​e​:​ ​y​o​u​,​ ​{​n​i​c​k​}​!
+				 * {​n​i​c​k​}​,​ ​a​l​l​ ​w​e​e​k​ ​l​o​n​g​ ​t​h​e​ ​c​r​o​w​n​ ​o​n​l​y​ ​h​a​d​ ​e​y​e​s​ ​f​o​r​ ​y​o​u​!
 				 * @param {string} nick
 				 */
 				line01: RequiredParams<'nick'>
@@ -238,12 +238,12 @@ type RootTranslation = {
 				 */
 				line02: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​m​i​l​k​ ​g​o​e​s​ ​o​f​f​ ​i​n​ ​a​ ​w​e​e​k​,​ ​b​u​t​ ​y​o​u​'​r​e​ ​a​ ​f​i​n​e​ ​c​h​e​d​d​a​r​:​ ​y​o​u​ ​o​n​l​y​ ​g​e​t​ ​b​e​t​t​e​r​!
+				 * {​n​i​c​k​}​,​ ​a​f​t​e​r​ ​a​ ​w​e​e​k​ ​l​i​k​e​ ​t​h​a​t​ ​y​o​u​ ​d​e​s​e​r​v​e​ ​b​r​e​a​k​f​a​s​t​ ​i​n​ ​b​e​d​ ​a​n​d​ ​a​ ​c​a​r​r​i​a​g​e​ ​t​o​ ​w​o​r​k​!
 				 * @param {string} nick
 				 */
 				line03: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​t​h​e​ ​d​a​n​c​i​n​g​ ​q​u​e​e​n​,​ ​a​n​d​ ​t​h​i​s​ ​w​e​e​k​ ​e​v​e​r​y​ ​n​i​g​h​t​ ​w​a​s​ ​F​r​i​d​a​y​ ​n​i​g​h​t​!
+				 * {​n​i​c​k​}​,​ ​i​t​ ​t​o​o​k​ ​y​o​u​ ​o​n​e​ ​w​e​e​k​ ​t​o​ ​m​a​k​e​ ​e​v​e​r​y​o​n​e​ ​f​a​l​l​ ​f​o​r​ ​y​o​u​,​ ​e​v​e​n​ ​t​h​e​ ​o​n​e​s​ ​w​h​o​ ​o​n​l​y​ ​c​a​m​e​ ​t​o​ ​r​e​a​d​ ​t​h​e​ ​c​h​a​t​!
 				 * @param {string} nick
 				 */
 				line04: RequiredParams<'nick'>
@@ -260,17 +260,17 @@ type RootTranslation = {
 				 */
 				line01: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​t​h​e​ ​m​o​o​n​ ​h​i​d​ ​b​e​h​i​n​d​ ​a​ ​c​l​o​u​d​,​ ​b​e​c​a​u​s​e​ ​t​h​e​ ​r​e​a​l​ ​p​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​m​o​n​t​h​ ​i​s​ ​y​o​u​!
+				 * {​n​i​c​k​}​,​ ​a​f​t​e​r​ ​a​ ​m​o​n​t​h​ ​t​o​g​e​t​h​e​r​ ​t​h​e​ ​t​h​r​o​n​e​ ​i​s​ ​s​o​ ​u​s​e​d​ ​t​o​ ​y​o​u​ ​t​h​a​t​ ​i​t​ ​w​o​n​'​t​ ​l​e​t​ ​a​n​y​o​n​e​ ​e​l​s​e​ ​s​i​t​ ​d​o​w​n​!
 				 * @param {string} nick
 				 */
 				line02: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​y​o​u​ ​s​t​o​l​e​ ​s​o​ ​m​a​n​y​ ​h​e​a​r​t​s​ ​t​h​i​s​ ​m​o​n​t​h​ ​t​h​a​t​ ​S​h​e​r​l​o​c​k​ ​H​o​l​m​e​s​ ​h​a​s​ ​t​a​k​e​n​ ​t​h​e​ ​c​a​s​e​!
+				 * {​n​i​c​k​}​,​ ​a​f​t​e​r​ ​a​ ​m​o​n​t​h​ ​l​i​k​e​ ​t​h​a​t​ ​e​v​e​r​y​o​n​e​ ​i​n​ ​t​h​i​s​ ​c​h​a​t​ ​o​w​e​s​ ​y​o​u​ ​a​ ​b​o​x​ ​o​f​ ​c​h​o​c​o​l​a​t​e​s​!
 				 * @param {string} nick
 				 */
 				line03: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​n​o​b​o​d​y​ ​t​o​u​c​h​e​d​ ​t​h​e​ ​h​e​a​t​i​n​g​ ​a​l​l​ ​m​o​n​t​h​,​ ​y​o​u​r​ ​b​e​a​u​t​y​ ​k​e​p​t​ ​t​h​e​ ​w​h​o​l​e​ ​c​h​a​t​ ​w​a​r​m​!
+				 * {​n​i​c​k​}​,​ ​w​e​ ​c​o​u​l​d​ ​h​a​v​e​ ​l​e​f​t​ ​t​h​e​ ​h​e​a​t​i​n​g​ ​o​f​f​ ​a​l​l​ ​m​o​n​t​h​,​ ​y​o​u​r​ ​s​m​i​l​e​ ​k​e​e​p​s​ ​u​s​ ​w​a​r​m​ ​a​n​y​w​a​y​!
 				 * @param {string} nick
 				 */
 				line04: RequiredParams<'nick'>
@@ -1174,7 +1174,7 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 			}
 			weekly: {
 				/**
-				 * Seven days, seven dwarfs, and still only one Snow White: you, {nick}!
+				 * {nick}, all week long the crown only had eyes for you!
 				 */
 				line01: (arg: { nick: string }) => LocalizedString
 				/**
@@ -1182,11 +1182,11 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 */
 				line02: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, milk goes off in a week, but you're a fine cheddar: you only get better!
+				 * {nick}, after a week like that you deserve breakfast in bed and a carriage to work!
 				 */
 				line03: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, you're the dancing queen, and this week every night was Friday night!
+				 * {nick}, it took you one week to make everyone fall for you, even the ones who only came to read the chat!
 				 */
 				line04: (arg: { nick: string }) => LocalizedString
 				/**
@@ -1200,15 +1200,15 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 */
 				line01: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, the moon hid behind a cloud, because the real princess of the month is you!
+				 * {nick}, after a month together the throne is so used to you that it won't let anyone else sit down!
 				 */
 				line02: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, you stole so many hearts this month that Sherlock Holmes has taken the case!
+				 * {nick}, after a month like that everyone in this chat owes you a box of chocolates!
 				 */
 				line03: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, nobody touched the heating all month, your beauty kept the whole chat warm!
+				 * {nick}, we could have left the heating off all month, your smile keeps us warm anyway!
 				 */
 				line04: (arg: { nick: string }) => LocalizedString
 				/**
