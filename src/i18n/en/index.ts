@@ -42,7 +42,26 @@ const en: BaseTranslation = {
             monthly: 'The month is over!',
             yearly: 'The year is over!'
         },
-        done: `<strong>{title:string} 👑</strong>\n\n{top:string}\n\nScores are back to zero and the game goes on. Next reset: {date:string}.\nAn admin can bring the scores back with /restore@{username:string} within 7 days.`
+        winnerTitle: {
+            weekly: 'Princess of the week',
+            monthly: 'Princess of the month',
+            yearly: 'Princess of the year'
+        },
+        winnersTitle: {
+            weekly: 'Princesses of the week',
+            monthly: 'Princesses of the month',
+            yearly: 'Princesses of the year'
+        },
+        congrats: {
+            line01: 'All this time the crown was looking for its perfect match, and here it is: {nick:string}!',
+            line02: 'Fanfares, confetti and the red carpet! Make way for royalty: {nick:string}!',
+            line03: 'Mirror, mirror on the wall, who is the fairest of them all? The mirror did not even blink: {nick:string}!',
+            line04: 'Tonight even the stars line up to spell {nick:string}!',
+            line05: 'Fireworks, champagne and a standing ovation for {nick:string}!',
+            line06: 'The dragons are defeated, the pea is found and the crown is awarded. Congratulations, {nick:string}!',
+            line07: 'For beauty, charisma and outrageous luck, the highest award of the kingdom goes to {nick:string}!'
+        },
+        done: `<strong>{title:string} 🎉</strong>\n\n{winnerTitle:string}:\n\n👸 <strong>{winner:string}</strong>\n\n<em>{congrats:string} ❤️</em>\n\n<strong>Results 👑</strong>\n{top:string}\n\nScores are back to zero and the game goes on!\nNext reset: {date:string}\n\nAn admin can bring the scores back with /restore@{username:string} within 7 days.`
     },
     successStop: `The game is paused ⏸️ Players and scores are kept.\nTo resume, an admin runs /start.`,
     alreadyStop: `The game is already paused ⏸️\nTo resume, an admin runs /start.`,

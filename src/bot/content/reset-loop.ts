@@ -4,6 +4,8 @@ import {
     type ResetLoopSchedule
 } from '../utils/reset-loop';
 import { mapAppLocaleToI18nLocale, type AppLocale } from '../i18n';
+import { escapeHtml } from '../utils/strings';
+import { randomInt } from '../utils/telegram';
 import { getMessages } from './messages';
 import { formatTopList, type PrintablePlayer } from './top-list';
 
@@ -62,6 +64,16 @@ export const renderResetLoopStatus = (
     });
 };
 
+const congratsOrder = [
+    'line01',
+    'line02',
+    'line03',
+    'line04',
+    'line05',
+    'line06',
+    'line07'
+] as const;
+
 export const renderLoopResetAnnouncement = (
     input: {
         schedule: ResetLoopSchedule;
@@ -71,10 +83,26 @@ export const renderLoopResetAnnouncement = (
     },
     locale: AppLocale
 ) => {
-    const LL = getMessages(locale);
+    const LL = getMessages(locale).resetLoop;
+    const { period } = input.schedule;
+    const topScore = input.standings[0]?.member.score;
+    const winners = input.standings.filter(({ member }) => {
+        return member.score === topScore;
+    });
+    const winner = winners
+        .map(({ player }) => escapeHtml(player.displayName))
+        .join(', ');
+    const congratsLine =
+        congratsOrder[randomInt(0, congratsOrder.length - 1)] ?? 'line01';
 
-    return LL.resetLoop.done({
-        title: LL.resetLoop.doneTitle[input.schedule.period](),
+    return LL.done({
+        title: LL.doneTitle[period](),
+        winnerTitle:
+            winners.length > 1
+                ? LL.winnersTitle[period]()
+                : LL.winnerTitle[period](),
+        winner,
+        congrats: LL.congrats[congratsLine]({ nick: winner }),
         top: formatTopList(input.standings),
         date: formatResetDate(
             getNextResetAt(input.schedule, input.now),

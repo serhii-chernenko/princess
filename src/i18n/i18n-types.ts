@@ -180,19 +180,96 @@ type RootTranslation = {
 			 */
 			yearly: string
 		}
+		winnerTitle: {
+			/**
+			 * P​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​w​e​e​k
+			 */
+			weekly: string
+			/**
+			 * P​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​m​o​n​t​h
+			 */
+			monthly: string
+			/**
+			 * P​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​y​e​a​r
+			 */
+			yearly: string
+		}
+		winnersTitle: {
+			/**
+			 * P​r​i​n​c​e​s​s​e​s​ ​o​f​ ​t​h​e​ ​w​e​e​k
+			 */
+			weekly: string
+			/**
+			 * P​r​i​n​c​e​s​s​e​s​ ​o​f​ ​t​h​e​ ​m​o​n​t​h
+			 */
+			monthly: string
+			/**
+			 * P​r​i​n​c​e​s​s​e​s​ ​o​f​ ​t​h​e​ ​y​e​a​r
+			 */
+			yearly: string
+		}
+		congrats: {
+			/**
+			 * A​l​l​ ​t​h​i​s​ ​t​i​m​e​ ​t​h​e​ ​c​r​o​w​n​ ​w​a​s​ ​l​o​o​k​i​n​g​ ​f​o​r​ ​i​t​s​ ​p​e​r​f​e​c​t​ ​m​a​t​c​h​,​ ​a​n​d​ ​h​e​r​e​ ​i​t​ ​i​s​:​ ​{​n​i​c​k​}​!
+			 * @param {string} nick
+			 */
+			line01: RequiredParams<'nick'>
+			/**
+			 * F​a​n​f​a​r​e​s​,​ ​c​o​n​f​e​t​t​i​ ​a​n​d​ ​t​h​e​ ​r​e​d​ ​c​a​r​p​e​t​!​ ​M​a​k​e​ ​w​a​y​ ​f​o​r​ ​r​o​y​a​l​t​y​:​ ​{​n​i​c​k​}​!
+			 * @param {string} nick
+			 */
+			line02: RequiredParams<'nick'>
+			/**
+			 * M​i​r​r​o​r​,​ ​m​i​r​r​o​r​ ​o​n​ ​t​h​e​ ​w​a​l​l​,​ ​w​h​o​ ​i​s​ ​t​h​e​ ​f​a​i​r​e​s​t​ ​o​f​ ​t​h​e​m​ ​a​l​l​?​ ​T​h​e​ ​m​i​r​r​o​r​ ​d​i​d​ ​n​o​t​ ​e​v​e​n​ ​b​l​i​n​k​:​ ​{​n​i​c​k​}​!
+			 * @param {string} nick
+			 */
+			line03: RequiredParams<'nick'>
+			/**
+			 * T​o​n​i​g​h​t​ ​e​v​e​n​ ​t​h​e​ ​s​t​a​r​s​ ​l​i​n​e​ ​u​p​ ​t​o​ ​s​p​e​l​l​ ​{​n​i​c​k​}​!
+			 * @param {string} nick
+			 */
+			line04: RequiredParams<'nick'>
+			/**
+			 * F​i​r​e​w​o​r​k​s​,​ ​c​h​a​m​p​a​g​n​e​ ​a​n​d​ ​a​ ​s​t​a​n​d​i​n​g​ ​o​v​a​t​i​o​n​ ​f​o​r​ ​{​n​i​c​k​}​!
+			 * @param {string} nick
+			 */
+			line05: RequiredParams<'nick'>
+			/**
+			 * T​h​e​ ​d​r​a​g​o​n​s​ ​a​r​e​ ​d​e​f​e​a​t​e​d​,​ ​t​h​e​ ​p​e​a​ ​i​s​ ​f​o​u​n​d​ ​a​n​d​ ​t​h​e​ ​c​r​o​w​n​ ​i​s​ ​a​w​a​r​d​e​d​.​ ​C​o​n​g​r​a​t​u​l​a​t​i​o​n​s​,​ ​{​n​i​c​k​}​!
+			 * @param {string} nick
+			 */
+			line06: RequiredParams<'nick'>
+			/**
+			 * F​o​r​ ​b​e​a​u​t​y​,​ ​c​h​a​r​i​s​m​a​ ​a​n​d​ ​o​u​t​r​a​g​e​o​u​s​ ​l​u​c​k​,​ ​t​h​e​ ​h​i​g​h​e​s​t​ ​a​w​a​r​d​ ​o​f​ ​t​h​e​ ​k​i​n​g​d​o​m​ ​g​o​e​s​ ​t​o​ ​{​n​i​c​k​}​!
+			 * @param {string} nick
+			 */
+			line07: RequiredParams<'nick'>
+		}
 		/**
 		 * <​s​t​r​o​n​g​>​{​t​i​t​l​e​}​ ​�​�​<​/​s​t​r​o​n​g​>​
 	​
+	​{​w​i​n​n​e​r​T​i​t​l​e​}​:​
+	​
+	​�​�​ ​<​s​t​r​o​n​g​>​{​w​i​n​n​e​r​}​<​/​s​t​r​o​n​g​>​
+	​
+	​<​e​m​>​{​c​o​n​g​r​a​t​s​}​ ​❤​️​<​/​e​m​>​
+	​
+	​<​s​t​r​o​n​g​>​R​e​s​u​l​t​s​ ​�​�​<​/​s​t​r​o​n​g​>​
 	​{​t​o​p​}​
 	​
-	​S​c​o​r​e​s​ ​a​r​e​ ​b​a​c​k​ ​t​o​ ​z​e​r​o​ ​a​n​d​ ​t​h​e​ ​g​a​m​e​ ​g​o​e​s​ ​o​n​.​ ​N​e​x​t​ ​r​e​s​e​t​:​ ​{​d​a​t​e​}​.​
+	​S​c​o​r​e​s​ ​a​r​e​ ​b​a​c​k​ ​t​o​ ​z​e​r​o​ ​a​n​d​ ​t​h​e​ ​g​a​m​e​ ​g​o​e​s​ ​o​n​!​
+	​N​e​x​t​ ​r​e​s​e​t​:​ ​{​d​a​t​e​}​
+	​
 	​A​n​ ​a​d​m​i​n​ ​c​a​n​ ​b​r​i​n​g​ ​t​h​e​ ​s​c​o​r​e​s​ ​b​a​c​k​ ​w​i​t​h​ ​/​r​e​s​t​o​r​e​@​{​u​s​e​r​n​a​m​e​}​ ​w​i​t​h​i​n​ ​7​ ​d​a​y​s​.
+		 * @param {string} congrats
 		 * @param {string} date
 		 * @param {string} title
 		 * @param {string} top
 		 * @param {string} username
+		 * @param {string} winner
+		 * @param {string} winnerTitle
 		 */
-		done: RequiredParams<'date' | 'title' | 'top' | 'username'>
+		done: RequiredParams<'congrats' | 'date' | 'title' | 'top' | 'username' | 'winner' | 'winnerTitle'>
 	}
 	/**
 	 * T​h​e​ ​g​a​m​e​ ​i​s​ ​p​a​u​s​e​d​ ​⏸​️​ ​P​l​a​y​e​r​s​ ​a​n​d​ ​s​c​o​r​e​s​ ​a​r​e​ ​k​e​p​t​.​
@@ -954,15 +1031,82 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 			 */
 			yearly: () => LocalizedString
 		}
+		winnerTitle: {
+			/**
+			 * Princess of the week
+			 */
+			weekly: () => LocalizedString
+			/**
+			 * Princess of the month
+			 */
+			monthly: () => LocalizedString
+			/**
+			 * Princess of the year
+			 */
+			yearly: () => LocalizedString
+		}
+		winnersTitle: {
+			/**
+			 * Princesses of the week
+			 */
+			weekly: () => LocalizedString
+			/**
+			 * Princesses of the month
+			 */
+			monthly: () => LocalizedString
+			/**
+			 * Princesses of the year
+			 */
+			yearly: () => LocalizedString
+		}
+		congrats: {
+			/**
+			 * All this time the crown was looking for its perfect match, and here it is: {nick}!
+			 */
+			line01: (arg: { nick: string }) => LocalizedString
+			/**
+			 * Fanfares, confetti and the red carpet! Make way for royalty: {nick}!
+			 */
+			line02: (arg: { nick: string }) => LocalizedString
+			/**
+			 * Mirror, mirror on the wall, who is the fairest of them all? The mirror did not even blink: {nick}!
+			 */
+			line03: (arg: { nick: string }) => LocalizedString
+			/**
+			 * Tonight even the stars line up to spell {nick}!
+			 */
+			line04: (arg: { nick: string }) => LocalizedString
+			/**
+			 * Fireworks, champagne and a standing ovation for {nick}!
+			 */
+			line05: (arg: { nick: string }) => LocalizedString
+			/**
+			 * The dragons are defeated, the pea is found and the crown is awarded. Congratulations, {nick}!
+			 */
+			line06: (arg: { nick: string }) => LocalizedString
+			/**
+			 * For beauty, charisma and outrageous luck, the highest award of the kingdom goes to {nick}!
+			 */
+			line07: (arg: { nick: string }) => LocalizedString
+		}
 		/**
-		 * <strong>{title} 👑</strong>
+		 * <strong>{title} 🎉</strong>
 
+	{winnerTitle}:
+
+	👸 <strong>{winner}</strong>
+
+	<em>{congrats} ❤️</em>
+
+	<strong>Results 👑</strong>
 	{top}
 
-	Scores are back to zero and the game goes on. Next reset: {date}.
+	Scores are back to zero and the game goes on!
+	Next reset: {date}
+
 	An admin can bring the scores back with /restore@{username} within 7 days.
 		 */
-		done: (arg: { date: string, title: string, top: string, username: string }) => LocalizedString
+		done: (arg: { congrats: string, date: string, title: string, top: string, username: string, winner: string, winnerTitle: string }) => LocalizedString
 	}
 	/**
 	 * The game is paused ⏸️ Players and scores are kept.

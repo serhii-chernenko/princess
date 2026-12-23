@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { renderResetLoopStatus } from '../src/bot/content/reset-loop';
+import {
+    renderLoopResetAnnouncement,
+    renderResetLoopStatus
+} from '../src/bot/content/reset-loop';
 import {
     getNextResetAt,
     parseResetLoopCommand,
@@ -120,6 +123,39 @@ test('the loop status names the schedule and the next date in the group language
     assert.match(
         renderResetLoopStatus(yearly(25, 12), nextResetAt, 'ua'),
         /щороку \(25 грудня\)/
+    );
+});
+
+test('the results congratulate the winner, or every winner on a tie', () => {
+    const render = (scores: Array<[string, number]>) => {
+        return renderLoopResetAnnouncement(
+            {
+                schedule: yearly(1, 1),
+                standings: scores.map(([displayName, score]) => {
+                    return { player: { displayName }, member: { score } };
+                }),
+                now: new Date('2026-12-23T10:00:00Z'),
+                username: 'princess_bot'
+            },
+            'ua'
+        );
+    };
+    const single = render([
+        ['<Ann>', 3],
+        ['Eve', 2]
+    ]);
+
+    assert.match(single, /Принцеска року:\n\n👸 <strong>&lt;Ann&gt;<\/strong>/);
+    assert.match(single, /<em>[^<]*&lt;Ann&gt;[^<]*❤️<\/em>/);
+    assert.match(single, /1 січня 2027 р\.\n/);
+    assert.doesNotMatch(single, /\.\./);
+    assert.match(
+        render([
+            ['Ann', 3],
+            ['Eve', 3],
+            ['Kate', 1]
+        ]),
+        /Принцески року:\n\n👸 <strong>Ann, Eve<\/strong>/
     );
 });
 
