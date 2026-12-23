@@ -238,7 +238,7 @@ type RootTranslation = {
 				 */
 				line02: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​y​o​u​ ​e​n​c​h​a​n​t​e​d​ ​t​h​i​s​ ​c​h​a​t​ ​s​o​ ​w​e​l​l​ ​t​h​i​s​ ​w​e​e​k​ ​t​h​a​t​ ​t​h​e​ ​m​a​g​i​c​ ​w​a​n​d​ ​w​a​n​t​s​ ​t​o​ ​b​e​ ​y​o​u​r​ ​a​p​p​r​e​n​t​i​c​e​!
+				 * {​n​i​c​k​}​,​ ​t​h​e​ ​w​e​e​k​ ​i​s​ ​o​v​e​r​ ​a​n​d​ ​y​o​u​'​r​e​ ​s​t​i​l​l​ ​t​h​e​ ​p​r​e​t​t​i​e​s​t​!
 				 * @param {string} nick
 				 */
 				line03: RequiredParams<'nick'>
@@ -252,6 +252,16 @@ type RootTranslation = {
 				 * @param {string} nick
 				 */
 				line05: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​w​e​'​v​e​ ​t​a​l​k​e​d​ ​a​b​o​u​t​ ​n​o​t​h​i​n​g​ ​b​u​t​ ​y​o​u​ ​a​l​l​ ​w​e​e​k​!
+				 * @param {string} nick
+				 */
+				line06: RequiredParams<'nick'>
+				/**
+				 * W​e​ ​l​o​o​k​e​d​ ​a​l​l​ ​w​e​e​k​,​ ​{​n​i​c​k​}​,​ ​a​n​d​ ​f​o​u​n​d​ ​n​o​ ​o​n​e​ ​p​r​e​t​t​i​e​r​ ​t​h​a​n​ ​y​o​u​!
+				 * @param {string} nick
+				 */
+				line07: RequiredParams<'nick'>
 			}
 			monthly: {
 				/**
@@ -265,7 +275,7 @@ type RootTranslation = {
 				 */
 				line02: RequiredParams<'nick'>
 				/**
-				 * {​n​i​c​k​}​,​ ​w​e​ ​s​p​e​n​t​ ​a​l​l​ ​m​o​n​t​h​ ​l​o​o​k​i​n​g​ ​f​o​r​ ​s​o​m​e​t​h​i​n​g​ ​t​o​ ​p​i​c​k​ ​o​n​,​ ​a​n​d​ ​e​n​d​e​d​ ​u​p​ ​p​i​c​k​i​n​g​ ​y​o​u​ ​a​s​ ​o​u​r​ ​p​r​i​n​c​e​s​s​!
+				 * {​n​i​c​k​}​,​ ​a​ ​w​h​o​l​e​ ​m​o​n​t​h​ ​o​n​ ​t​h​e​ ​t​h​r​o​n​e​!​ ​S​h​a​l​l​ ​w​e​ ​f​e​t​c​h​ ​y​o​u​ ​a​ ​c​u​s​h​i​o​n​?
 				 * @param {string} nick
 				 */
 				line03: RequiredParams<'nick'>
@@ -279,6 +289,26 @@ type RootTranslation = {
 				 * @param {string} nick
 				 */
 				line05: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​a​t​ ​c​r​o​w​n​ ​h​a​s​ ​f​i​t​t​e​d​ ​y​o​u​ ​l​i​k​e​ ​a​ ​g​l​o​v​e​ ​a​l​l​ ​m​o​n​t​h​!
+				 * @param {string} nick
+				 */
+				line06: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​w​e​'​v​e​ ​b​e​e​n​ ​a​d​m​i​r​i​n​g​ ​y​o​u​ ​a​l​l​ ​m​o​n​t​h​ ​a​n​d​ ​s​t​i​l​l​ ​c​a​n​'​t​ ​g​e​t​ ​e​n​o​u​g​h​!
+				 * @param {string} nick
+				 */
+				line07: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​m​o​n​t​h​ ​o​n​,​ ​a​n​d​ ​w​e​'​r​e​ ​s​t​i​l​l​ ​n​o​t​ ​u​s​e​d​ ​t​o​ ​h​o​w​ ​g​o​r​g​e​o​u​s​ ​y​o​u​ ​a​r​e​!
+				 * @param {string} nick
+				 */
+				line08: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​m​o​n​t​h​ ​i​n​ ​t​h​e​ ​c​r​o​w​n​ ​a​n​d​ ​s​t​i​l​l​ ​n​o​ ​a​i​r​s​ ​a​n​d​ ​g​r​a​c​e​s​.​ ​Y​o​u​'​r​e​ ​a​ ​g​e​m​ ​o​f​ ​a​ ​p​r​i​n​c​e​s​s​!
+				 * @param {string} nick
+				 */
+				line09: RequiredParams<'nick'>
 			}
 			yearly: {
 				/**
@@ -1182,7 +1212,7 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 */
 				line02: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, you enchanted this chat so well this week that the magic wand wants to be your apprentice!
+				 * {nick}, the week is over and you're still the prettiest!
 				 */
 				line03: (arg: { nick: string }) => LocalizedString
 				/**
@@ -1193,6 +1223,14 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 * The magic mirror wants a day off, {nick}, it spent all week repeating that you're the fairest!
 				 */
 				line05: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, we've talked about nothing but you all week!
+				 */
+				line06: (arg: { nick: string }) => LocalizedString
+				/**
+				 * We looked all week, {nick}, and found no one prettier than you!
+				 */
+				line07: (arg: { nick: string }) => LocalizedString
 			}
 			monthly: {
 				/**
@@ -1204,7 +1242,7 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 */
 				line02: (arg: { nick: string }) => LocalizedString
 				/**
-				 * {nick}, we spent all month looking for something to pick on, and ended up picking you as our princess!
+				 * {nick}, a whole month on the throne! Shall we fetch you a cushion?
 				 */
 				line03: (arg: { nick: string }) => LocalizedString
 				/**
@@ -1215,6 +1253,22 @@ Changed your mind? An admin can bring them back with /restore@{username} within 
 				 * {nick}, this month's rent for the throne is paid in kisses, the palace keys are yours!
 				 */
 				line05: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, that crown has fitted you like a glove all month!
+				 */
+				line06: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, we've been admiring you all month and still can't get enough!
+				 */
+				line07: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a month on, and we're still not used to how gorgeous you are!
+				 */
+				line08: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a month in the crown and still no airs and graces. You're a gem of a princess!
+				 */
+				line09: (arg: { nick: string }) => LocalizedString
 			}
 			yearly: {
 				/**

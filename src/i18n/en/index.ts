@@ -61,16 +61,22 @@ const en: BaseTranslation = {
             weekly: {
                 line01: `{nick:string}, all week long the crown only had eyes for you!`,
                 line02: `{nick:string}, you melted so many hearts this week that the neighbours downstairs are complaining about a flood!`,
-                line03: `{nick:string}, you enchanted this chat so well this week that the magic wand wants to be your apprentice!`,
+                line03: `{nick:string}, the week is over and you're still the prettiest!`,
                 line04: `{nick:string}, it took you one week to make everyone fall for you, even the ones who only came to read the chat!`,
-                line05: `The magic mirror wants a day off, {nick:string}, it spent all week repeating that you're the fairest!`
+                line05: `The magic mirror wants a day off, {nick:string}, it spent all week repeating that you're the fairest!`,
+                line06: `{nick:string}, we've talked about nothing but you all week!`,
+                line07: `We looked all week, {nick:string}, and found no one prettier than you!`
             },
             monthly: {
                 line01: `Fly me to the moon? No need, {nick:string}, you've been shining right here all month!`,
                 line02: `{nick:string}, after a month together the throne is so used to you that it won't let anyone else sit down!`,
-                line03: `{nick:string}, we spent all month looking for something to pick on, and ended up picking you as our princess!`,
+                line03: `{nick:string}, a whole month on the throne! Shall we fetch you a cushion?`,
                 line04: `{nick:string}, the storytellers filled every notebook writing about you this month and ran out to buy more!`,
-                line05: `{nick:string}, this month's rent for the throne is paid in kisses, the palace keys are yours!`
+                line05: `{nick:string}, this month's rent for the throne is paid in kisses, the palace keys are yours!`,
+                line06: `{nick:string}, that crown has fitted you like a glove all month!`,
+                line07: `{nick:string}, we've been admiring you all month and still can't get enough!`,
+                line08: `{nick:string}, a month on, and we're still not used to how gorgeous you are!`,
+                line09: `{nick:string}, a month in the crown and still no airs and graces. You're a gem of a princess!`
             },
             yearly: {
                 line01: `{nick:string}, it rained all year, and we never noticed, because we had you!`,

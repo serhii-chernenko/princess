@@ -65,7 +65,27 @@ export const renderResetLoopStatus = (
 };
 
 const anyPeriodCongrats = ['line01', 'line02', 'line03'] as const;
-const periodCongrats = [
+const weeklyCongrats = [
+    'line01',
+    'line02',
+    'line03',
+    'line04',
+    'line05',
+    'line06',
+    'line07'
+] as const;
+const monthlyCongrats = [
+    'line01',
+    'line02',
+    'line03',
+    'line04',
+    'line05',
+    'line06',
+    'line07',
+    'line08',
+    'line09'
+] as const;
+const yearlyCongrats = [
     'line01',
     'line02',
     'line03',
@@ -79,10 +99,15 @@ const getLoopCongrats = (
     locale: AppLocale
 ) => {
     const LL = getMessages(locale).resetLoop.congrats;
+    const periodLines = {
+        weekly: () => weeklyCongrats.map(line => LL.weekly[line]({ nick })),
+        monthly: () => monthlyCongrats.map(line => LL.monthly[line]({ nick })),
+        yearly: () => yearlyCongrats.map(line => LL.yearly[line]({ nick }))
+    };
 
     return [
         ...anyPeriodCongrats.map(line => LL.any[line]({ nick })),
-        ...periodCongrats.map(line => LL[period][line]({ nick }))
+        ...periodLines[period]()
     ];
 };
 
@@ -105,7 +130,7 @@ export const renderLoopResetAnnouncement = (
     // Lines speak to one person, so on a tie every winner gets a different one.
     const firstLine = randomInt(
         0,
-        anyPeriodCongrats.length + periodCongrats.length - 1
+        getLoopCongrats('', period, locale).length - 1
     );
     const congrats = names.map((nick, index) => {
         const lines = getLoopCongrats(nick, period, locale);
