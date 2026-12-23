@@ -1,5 +1,18 @@
 # princess
 
+## 5.3.0 - 24.12.2026
+
+### Minor Changes
+
+- [added] Тепер у вас може бути принцеска тижня, місяця й навіть року! Нова команда /loop для адмінів групи вітає переможницю, показує підсумки й починає рахунок з нуля.
+    - en: Your group can now have a princess of the week, the month and even the year! The new /loop command for group admins congratulates the winner, shows the results and starts the scores from zero.
+- [added] 7 нових привітань для принцески дня.
+    - en: 7 new greetings for the princess of the day.
+- [notes] Щоб увімкнути, адмін пише /loop щотижня, /loop щомісяця або /loop щороку. Підсумки будуть о 00:00 за Києвом: у понеділок, 1 числа або 1 січня. Можна вибрати свій день: /loop щотижня пт, /loop щомісяця 15 або /loop щороку 25.12.
+    - en: To turn it on, an admin sends /loop weekly, /loop monthly or /loop yearly. The results come at 00:00 Kyiv time on Monday, the 1st or 1 January. You can pick your own day: /loop weekly fri, /loop monthly 15 or /loop yearly 25.12.
+- [notes] /loop показує налаштування, /loop зараз підбиває підсумки одразу, /loop стоп вимикає. Рахунок можна повернути протягом 7 днів командою /restore з іменем бота. Поки /loop не ввімкнено, усе працює як раніше.
+    - en: /loop shows the settings, /loop now gives the results right away, /loop stop turns it off. Scores can be brought back within 7 days with /restore and the bot name. Until /loop is turned on, everything works as before.
+
 ## 5.2.0 - 13.10.2026
 
 ### Minor Changes
