@@ -23,6 +23,7 @@ export const channels = snakeCase.table(
         }),
         botAdminCheckedAt: integer({ mode: 'timestamp_ms' }),
         stoppedAt: integer({ mode: 'timestamp_ms' }),
+        resumedAt: integer({ mode: 'timestamp_ms' }),
         resetLoopPeriod: text({ enum: resetLoopPeriods }),
         resetLoopDay: integer(),
         resetLoopMonth: integer(),

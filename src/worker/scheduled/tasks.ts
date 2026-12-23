@@ -26,6 +26,8 @@ const TASKS = {
 } as const;
 
 const DAILY_CRON = '0 0 * * *';
+// Three calendar months are never longer than 92 days.
+export const inactiveChannelAgeMilliseconds = 92 * 24 * 60 * 60 * 1000;
 export const RELEASE_BROADCAST_CRON = '*/10 * * * *';
 
 const getScheduledTaskNames = (cron: string): string[] => {
@@ -406,7 +408,7 @@ export const runScheduledTasks = async (
             try {
                 cleanedChannels = await cleanup(
                     env,
-                    new Date(Date.now() - 30 * 24 * 3600 * 1000)
+                    new Date(Date.now() - inactiveChannelAgeMilliseconds)
                 );
 
                 console.log(

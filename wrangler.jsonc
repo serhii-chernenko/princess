@@ -74,7 +74,7 @@
             },
             "vars": {
                 "BOT_ENVIRONMENT": "production",
-                "ENABLE_SCHEDULED_CLEANUP": "false",
+                "ENABLE_SCHEDULED_CLEANUP": "true",
                 "ENABLE_RELEASE_BROADCAST": "true",
                 "AUTHOR_TWITTER_LINK": "https://x.com/serhiichernenko",
                 "WISHLIST_TG_URL": "https://t.me/wishlist_ua_bot",

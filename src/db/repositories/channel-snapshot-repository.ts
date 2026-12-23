@@ -267,6 +267,7 @@ export const createChannelSnapshotRepository = (db: AppDb) => {
                                 ? null
                                 : new Date(payload.channel.lastVoteAt),
                         stoppedAt: null,
+                        resumedAt: now,
                         ...resetLoop,
                         createdAt: new Date(payload.channel.createdAt)
                     })

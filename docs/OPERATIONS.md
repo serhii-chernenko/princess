@@ -591,11 +591,24 @@ Last resort when no usable snapshot exists: D1 Time Travel. It restores the whol
 5. `pnpm exec wrangler d1 time-travel restore princess-production --env production --bookmark <bookmark from step 1>` to return to the present.
 6. Re-insert the exported rows.
 
+### Inactive group cleanup
+
+The daily cron (`0 0 * * *`, UTC) deletes groups with no draw for more than 3 months (92 days). The time counts from the latest of: `last_vote_at`, the newest `vote_wins.won_at`, `created_at` and `resumed_at` (set by `/start` after a pause and by `/restore`). So a group that never had a draw is deleted 92 days after it was added. Paused groups (`stopped_at` set) are never deleted.
+
+Members, scores, win history and announcement rows go with the group, and players left in no group are deleted too. No snapshot is saved, so `/restore` cannot bring such a group back: only D1 Time Travel can. To stop the cleanup, set `ENABLE_SCHEDULED_CLEANUP` to `"false"` in the production `vars` of `wrangler.jsonc` and redeploy. The log event is `scheduled_cleanup_completed` with `cleanedChannels`.
+
+Preview the next deletion set (read-only; replace the cutoff with the current time minus 92 days, in milliseconds):
+
+```sql
+SELECT id, telegram_chat_id FROM channels c
+WHERE stopped_at IS NULL AND max(created_at, coalesce(last_vote_at, 0), coalesce(resumed_at, 0),
+  coalesce((SELECT max(won_at) FROM vote_wins v WHERE v.channel_id = c.id), 0)) < :cutoff;
+```
+
 ## 10. Known issues and open follow-ups
 
 - The daily `telegram_updates` ledger prune depends on the cron.
 - D1 error 7403 on the first call of a session: rerun.
-- `ENABLE_SCHEDULED_CLEANUP` stays `"false"` on production until the deletion set is reviewed. Paused groups (`stopped_at` set) are never deleted by it.
 - Decide when to retire MongoDB Atlas (currently backup and re-import source only).
 - Rotate the bot tokens and webhook secrets.
 - Add edge rate limiting.

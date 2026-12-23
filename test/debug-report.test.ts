@@ -20,6 +20,7 @@ const registeredInfo: ChannelDebugInfo = {
         botAdminStatus: 'admin',
         botAdminCheckedAt: new Date('2026-10-01T01:00:00.000Z'),
         stoppedAt: null,
+        resumedAt: null,
         resetLoopPeriod: null,
         resetLoopDay: null,
         resetLoopMonth: null,

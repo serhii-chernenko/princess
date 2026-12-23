@@ -61,7 +61,7 @@ describe('wrangler-login migration bookkeeping', () => {
             migrationsFolder
         );
 
-        assert.equal(result.applied.length, 10);
+        assert.equal(result.applied.length, 11);
         assert.deepEqual(result.alreadyApplied, []);
         assert.deepEqual(
             await readRows(loginHarness, bookkeepingSql),
@@ -97,7 +97,7 @@ describe('wrangler-login migration bookkeeping', () => {
         );
 
         assert.deepEqual(result.applied, []);
-        assert.equal(result.alreadyApplied.length, 10);
+        assert.equal(result.alreadyApplied.length, 11);
     });
 
     it('resumes after drizzle applied only some migrations', async () => {
@@ -109,10 +109,11 @@ describe('wrangler-login migration bookkeeping', () => {
                 migrationsFolder
             );
             await partialHarness.env.DB.prepare(
-                'DELETE FROM "__drizzle_migrations" WHERE "name" = \'20261221231706_reset_loop\''
+                'DELETE FROM "__drizzle_migrations" WHERE "name" IN (\'20261221231706_reset_loop\', \'20261223225414_channel_resumed_at\')'
             ).run();
             await partialHarness.env.DB.batch(
                 [
+                    'ALTER TABLE "channels" DROP COLUMN "resumed_at"',
                     'DROP INDEX "channels_next_reset_at_index"',
                     'ALTER TABLE "channels" DROP COLUMN "next_reset_at"',
                     'ALTER TABLE "channels" DROP COLUMN "reset_loop_month"',
@@ -128,7 +129,7 @@ describe('wrangler-login migration bookkeeping', () => {
                 migrationsFolder
             );
 
-            assert.equal(result.applied.length, 1);
+            assert.equal(result.applied.length, 2);
             assert.deepEqual(
                 await readRows(partialHarness, bookkeepingSql),
                 await readRows(drizzleHarness, bookkeepingSql)

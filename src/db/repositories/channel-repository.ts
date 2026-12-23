@@ -1,8 +1,8 @@
-import { and, asc, eq, isNotNull, isNull, lt, lte, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, isNull, lte, ne, sql } from 'drizzle-orm';
 import { Effect } from 'effect';
 
 import type { AppDb } from '../client';
-import { channelMembers, channels } from '../schema';
+import { channelMembers, channels, voteWins } from '../schema';
 
 export type ResetLoopColumns = Pick<
     typeof channels.$inferSelect,
@@ -19,9 +19,20 @@ const try_db = <A>(execute: () => Promise<A>) => {
 };
 
 const getInactiveChannelCondition = (cutoff: Date) => {
+    // /reset clears last_vote_at, so a recorded win also counts as a draw. A
+    // group without draws gets its time from the day it was added or resumed.
+    const lastActivityAt = sql`max(
+        ${channels.createdAt},
+        coalesce(${channels.lastVoteAt}, 0),
+        coalesce(${channels.resumedAt}, 0),
+        coalesce((
+            select max(${voteWins.wonAt}) from ${voteWins}
+            where ${voteWins.channelId} = ${channels.id}
+        ), 0)
+    )`;
+
     return and(
-        isNotNull(channels.lastVoteAt),
-        lt(channels.lastVoteAt, cutoff),
+        sql`${lastActivityAt} < ${cutoff.getTime()}`,
         isNull(channels.stoppedAt)
     );
 };
@@ -110,6 +121,7 @@ export const createChannelRepository = (db: AppDb) => {
                     .update(channels)
                     .set({
                         stoppedAt: null,
+                        resumedAt: new Date(),
                         releaseVersion
                     })
                     .where(eq(channels.telegramChatId, telegramChatId));
