@@ -94,6 +94,14 @@ test('copy workflow is manual, main-only, protected, and confirmed', () => {
     assert.doesNotMatch(workflowSource, /^\s+(push|pull_request):/m);
     assert.match(workflowSource, /github\.ref == 'refs\/heads\/main'/);
     assert.match(workflowSource, /inputs\.confirmation == 'OVERWRITE PREVIEW'/);
+    assert.match(
+        workflowSource,
+        /schedule:\s+- cron: '0 5 \* \* 1'\s+timezone: Europe\/Warsaw/
+    );
+    assert.match(
+        workflowSource,
+        /"\$EVENT_NAME" = schedule \]; then\s+flags\+=\(--skip-on-migration-mismatch\)/
+    );
     assert.match(workflowSource, /environment: preview/);
     assert.match(workflowSource, /permissions:\s+contents: read/);
     assert.match(workflowSource, /concurrency:/);

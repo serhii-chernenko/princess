@@ -1,6 +1,9 @@
 name: Copy Production Data to Preview
 
 on:
+    schedule:
+        - cron: '0 5 * * 1'
+          timezone: Europe/Warsaw
     workflow_dispatch:
         inputs:
             confirmation:
@@ -13,7 +16,7 @@ permissions:
 
 jobs:
     copy:
-        if: github.ref == 'refs/heads/main' && inputs.confirmation == 'OVERWRITE PREVIEW'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.confirmation == 'OVERWRITE PREVIEW')
         runs-on: ubuntu-latest
         timeout-minutes: 20
         environment: preview
@@ -51,4 +54,10 @@ jobs:
                   CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
                   CLOUDFLARE_DATABASE_ID: ${{ vars.CLOUDFLARE_DATABASE_ID }}
                   CLOUDFLARE_PREVIEW_DATABASE_ID: ${{ vars.CLOUDFLARE_PREVIEW_DATABASE_ID }}
-              run: pnpm run db:copy:production-to-preview --confirm-overwrite-preview
+                  EVENT_NAME: ${{ github.event_name }}
+              run: |
+                  flags=(--confirm-overwrite-preview)
+                  if [ "$EVENT_NAME" = schedule ]; then
+                      flags+=(--skip-on-migration-mismatch)
+                  fi
+                  pnpm run db:copy:production-to-preview "${flags[@]}"
