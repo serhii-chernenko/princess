@@ -137,6 +137,10 @@ export const getHelpEntries = (
             answer: LL.help.items.restore.answer()
         },
         {
+            question: LL.help.items.inactivity.question(),
+            answer: LL.help.items.inactivity.answer()
+        },
+        {
             question: LL.help.items.debug.question(),
             answer: LL.help.items.debug.answer()
         }

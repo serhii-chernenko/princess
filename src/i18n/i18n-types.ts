@@ -959,6 +959,20 @@ type RootTranslation = {
 				 */
 				answer: string
 			}
+			inactivity: {
+				/**
+				 * D​o​e​s​ ​t​h​e​ ​b​o​t​ ​k​e​e​p​ ​t​h​e​ ​g​r​o​u​p​ ​d​a​t​a​ ​i​f​ ​n​o​b​o​d​y​ ​p​l​a​y​s​?
+				 */
+				question: string
+				/**
+				 * -​ ​I​f​ ​t​h​e​r​e​ ​h​a​s​ ​b​e​e​n​ ​n​o​ ​d​r​a​w​ ​f​o​r​ ​m​o​r​e​ ​t​h​a​n​ ​3​ ​m​o​n​t​h​s​,​ ​t​h​e​ ​b​o​t​ ​d​e​l​e​t​e​s​ ​t​h​e​ ​g​r​o​u​p​ ​d​a​t​a​:​ ​p​l​a​y​e​r​s​,​ ​s​c​o​r​e​s​ ​a​n​d​ ​h​i​s​t​o​r​y​.​ ​T​h​e​ ​T​e​l​e​g​r​a​m​ ​g​r​o​u​p​ ​i​t​s​e​l​f​ ​s​t​a​y​s​.​
+			​-​ ​I​f​ ​t​h​e​r​e​ ​h​a​s​ ​n​e​v​e​r​ ​b​e​e​n​ ​a​ ​d​r​a​w​,​ ​t​h​e​ ​3​ ​m​o​n​t​h​s​ ​c​o​u​n​t​ ​f​r​o​m​ ​t​h​e​ ​d​a​y​ ​t​h​e​ ​b​o​t​ ​w​a​s​ ​a​d​d​e​d​.​
+			​-​ ​/​r​e​s​t​o​r​e​ ​c​a​n​n​o​t​ ​b​r​i​n​g​ ​t​h​i​s​ ​d​a​t​a​ ​b​a​c​k​.​
+			​-​ ​T​o​ ​k​e​e​p​ ​t​h​e​ ​d​a​t​a​,​ ​r​u​n​ ​a​ ​d​r​a​w​ ​o​r​ ​p​a​u​s​e​ ​t​h​e​ ​g​a​m​e​ ​w​i​t​h​ ​/​s​t​o​p​ ​a​n​d​ ​t​h​e​ ​b​o​t​ ​n​a​m​e​.​ ​D​a​t​a​ ​o​f​ ​p​a​u​s​e​d​ ​g​r​o​u​p​s​ ​i​s​ ​n​o​t​ ​d​e​l​e​t​e​d​.​
+			​-​ ​T​o​ ​s​t​a​r​t​ ​a​g​a​i​n​ ​a​f​t​e​r​ ​t​h​e​ ​d​e​l​e​t​i​o​n​,​ ​r​u​n​ ​/​s​t​a​r​t​.
+				 */
+				answer: string
+			}
 			debug: {
 				/**
 				 * S​o​m​e​t​h​i​n​g​ ​w​e​n​t​ ​w​r​o​n​g​.​ ​W​h​a​t​ ​s​h​o​u​l​d​ ​I​ ​s​e​n​d​ ​t​o​ ​t​h​e​ ​b​o​t​ ​a​u​t​h​o​r​?
@@ -1854,6 +1868,20 @@ Players: <strong>{players}</strong>
 			- Before /reset and /forget the bot automatically keeps a backup for 7 days.
 			- An admin can run /restore to bring back the latest backup.
 			- In groups write /stop, /reset, /forget and /restore with the @username of the bot, for example /stop@bot_username. In groups with several bots Telegram usually adds it automatically when you pick the command from the menu.
+				 */
+				answer: () => LocalizedString
+			}
+			inactivity: {
+				/**
+				 * Does the bot keep the group data if nobody plays?
+				 */
+				question: () => LocalizedString
+				/**
+				 * - If there has been no draw for more than 3 months, the bot deletes the group data: players, scores and history. The Telegram group itself stays.
+			- If there has never been a draw, the 3 months count from the day the bot was added.
+			- /restore cannot bring this data back.
+			- To keep the data, run a draw or pause the game with /stop and the bot name. Data of paused groups is not deleted.
+			- To start again after the deletion, run /start.
 				 */
 				answer: () => LocalizedString
 			}

@@ -228,6 +228,10 @@ const en: BaseTranslation = {
                 question: 'What if the group data was deleted by accident?',
                 answer: '- /stop only pauses the game: players and scores stay, and /start resumes it.\n- Before /reset and /forget the bot automatically keeps a backup for 7 days.\n- An admin can run /restore to bring back the latest backup.\n- In groups write /stop, /reset, /forget and /restore with the @username of the bot, for example /stop@bot_username. In groups with several bots Telegram usually adds it automatically when you pick the command from the menu.'
             },
+            inactivity: {
+                question: 'Does the bot keep the group data if nobody plays?',
+                answer: '- If there has been no draw for more than 3 months, the bot deletes the group data: players, scores and history. The Telegram group itself stays.\n- If there has never been a draw, the 3 months count from the day the bot was added.\n- /restore cannot bring this data back.\n- To keep the data, run a draw or pause the game with /stop and the bot name. Data of paused groups is not deleted.\n- To start again after the deletion, run /start.'
+            },
             debug: {
                 question:
                     'Something went wrong. What should I send to the bot author?',
