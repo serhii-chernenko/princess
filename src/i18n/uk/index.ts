@@ -243,7 +243,7 @@ const uk: Translation = {
             notes: 'Нотатки'
         },
         announcement: {
-            title: 'Бот оновлено до версії {version} 🎉',
+            title: 'Бота оновлено до версії {version} 🎉',
             footer: 'Усі зміни та попередні версії: /releases'
         }
     }

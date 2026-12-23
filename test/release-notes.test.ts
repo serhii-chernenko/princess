@@ -76,7 +76,7 @@ test('legacy string items normalize to Ukrainian-only items', () => {
 test('the announcement uses Ukrainian text and headings for ua channels', () => {
     const rendered = renderReleaseAnnouncement(bilingualRelease, 'ua');
 
-    assert.match(rendered, /Бот оновлено до версії 5\.0\.0 🎉/);
+    assert.match(rendered, /Бота оновлено до версії 5\.0\.0 🎉/);
     assert.match(rendered, /29\.09\.2026/);
     assert.match(rendered, /<strong>Додано<\/strong>/);
     assert.match(rendered, /- Нова команда \/lang\./);
