@@ -191,16 +191,6 @@ export const createChannelRepository = (db: AppDb) => {
                 return channel ?? null;
             });
         },
-        resetChannelRun(channelId: number) {
-            return try_db(() => {
-                return db
-                    .update(channels)
-                    .set({
-                        lastVoteAt: null
-                    })
-                    .where(eq(channels.id, channelId));
-            });
-        },
         updateResetLoop(channelId: number, resetLoop: ResetLoopColumns) {
             return try_db(() => {
                 return db

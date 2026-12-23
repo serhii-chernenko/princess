@@ -223,7 +223,6 @@ const createVoteHarness = (
     options: { failRecordWin?: boolean; stoppedAt?: Date } = {}
 ) => {
     const calls = {
-        resetChannelRun: 0,
         claimChannelRun: 0
     };
     const recordedWins: RecordedWin[] = [];
@@ -258,10 +257,6 @@ const createVoteHarness = (
             },
             listChannelMembers: () => {
                 return Effect.succeed(rows.map(row => row.member));
-            },
-            resetChannelRun: () => {
-                calls.resetChannelRun += 1;
-                return Effect.void;
             },
             claimChannelRun: () => {
                 calls.claimChannelRun += 1;
@@ -331,7 +326,7 @@ const createTelegramError = (errorCode: number, description?: string) => {
     });
 };
 
-test('auto run below two active players stays silent and keeps the schedule', async () => {
+test('runs below two active players keep the schedule and only the auto run stays silent', async () => {
     const { calls, game } = createVoteHarness(1);
 
     await assert.rejects(
@@ -340,7 +335,6 @@ test('auto run below two active players stays silent and keeps the schedule', as
             return (error as { silent?: boolean }).silent === true;
         }
     );
-    assert.equal(calls.resetChannelRun, 0);
 
     await assert.rejects(
         game.runVote(
@@ -356,7 +350,7 @@ test('auto run below two active players stays silent and keeps the schedule', as
             return (error as { silent?: boolean }).silent === false;
         }
     );
-    assert.equal(calls.resetChannelRun, 1);
+    assert.equal(calls.claimChannelRun, 0);
 });
 
 test('definitive 400 member lookups drop the player and the vote continues', async () => {
@@ -410,7 +404,6 @@ test('non-member 400 lookups such as chat not found abort the vote without reset
     }
 
     assert.equal(calls.claimChannelRun, 0);
-    assert.equal(calls.resetChannelRun, 0);
 });
 
 test('transient member lookup errors abort the vote before claiming', async () => {
@@ -470,7 +463,6 @@ test('transient member lookup errors abort the vote before claiming', async () =
         }
 
         assert.equal(calls.claimChannelRun, 0);
-        assert.equal(calls.resetChannelRun, 0);
         assert.equal(
             logged.some(entry => entry.includes('chat_member_lookup_failed')),
             true
@@ -619,6 +611,5 @@ test('runVote on a paused channel rejects manual runs loudly and auto runs silen
     );
 
     assert.equal(calls.claimChannelRun, 0);
-    assert.equal(calls.resetChannelRun, 0);
     assert.equal(recordedWins.length, 0);
 });

@@ -538,10 +538,6 @@ export const createGameService = (
         return activePlayers;
     };
 
-    const resetChannelRun = async (channelId: number) => {
-        await runEffect(repositories.channels.resetChannelRun(channelId));
-    };
-
     const getPrintablePlayers = async (
         telegramChatId: number,
         channelId: number,
@@ -664,8 +660,6 @@ export const createGameService = (
                 throw new BotUserError(LL.hasNotData(), { silent: true });
             }
 
-            await resetChannelRun(channel.id);
-
             throw new BotUserError(LL.playersNotFound());
         }
 
@@ -673,8 +667,6 @@ export const createGameService = (
             if (type === 'auto') {
                 throw new BotUserError(LL.hasNotData(), { silent: true });
             }
-
-            await resetChannelRun(channel.id);
 
             throw new BotUserError(LL.playersNotEnough());
         }
