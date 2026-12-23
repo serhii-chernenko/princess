@@ -16,6 +16,7 @@ import {
     getPreviewImportArguments,
     getExportArguments,
     getWipeOrder,
+    MigrationMismatchError,
     migrationsTableName,
     parseChangedRows,
     parseCopyArguments,
@@ -35,6 +36,7 @@ const allProductionTables = [
     'channel_snapshots',
     'channels',
     'players',
+    'proposal_requests',
     'release_announcements',
     'sqlite_sequence',
     'telegram_updates',
@@ -152,12 +154,16 @@ const createFakeRunner = (options: FakeOptions = {}) => {
 
 test('copy arguments require the explicit overwrite confirmation flag', () => {
     assert.deepEqual(parseCopyArguments(['--confirm-overwrite-preview']), {
-        confirmOverwritePreview: true
+        confirmOverwritePreview: true,
+        allowPreviewAhead: false,
+        skipOnMigrationMismatch: false
     });
     assert.deepEqual(
         parseCopyArguments(['--', '--confirm-overwrite-preview']),
         {
-            confirmOverwritePreview: true
+            confirmOverwritePreview: true,
+            allowPreviewAhead: false,
+            skipOnMigrationMismatch: false
         }
     );
     assert.throws(() => {
@@ -361,6 +367,42 @@ test('copy aborts before touching production or preview data when migrations dif
         }),
         false
     );
+});
+
+test('allow-preview-ahead copies only when production migrations are a prefix of preview', () => {
+    assert.equal(
+        parseCopyArguments([
+            '--confirm-overwrite-preview',
+            '--allow-preview-ahead'
+        ]).allowPreviewAhead,
+        true
+    );
+    assert.throws(() => {
+        parseCopyArguments(['--allow-preview-ahead']);
+    }, /--confirm-overwrite-preview to confirm/);
+
+    const copyWith = (previewHashes: string[], allowPreviewAhead: boolean) => {
+        const fake = createFakeRunner({ previewHashes });
+
+        return copyProductionToPreview({
+            runWrangler: fake.runWrangler,
+            ...databaseIds,
+            configPath,
+            allowPreviewAhead,
+            log: () => undefined
+        });
+    };
+
+    assert.equal(copyWith(['a', 'b', 'c'], true).counts.players, 3);
+    assert.throws(() => {
+        copyWith(['a', 'b', 'c'], false);
+    }, MigrationMismatchError);
+    assert.throws(() => {
+        copyWith(['a'], true);
+    }, /do not match production/);
+    assert.throws(() => {
+        copyWith(['a', 'x', 'c'], true);
+    }, /do not match production/);
 });
 
 test('copy fails on row count mismatch and still removes the SQL file', () => {

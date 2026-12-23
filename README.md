@@ -55,7 +55,7 @@ cp .dev.vars.production.example .dev.vars.production
 BOT_TOKEN="123456:telegram-bot-token"
 TELEGRAM_WEBHOOK_SECRET="replace-with-a-secret-token"
 TELEGRAM_WEBHOOK_PATH="/telegram/princess-dev"
-WORKER_BASE_URL="https://princess-dev.chernenko.dev"
+WORKER_BASE_URL="https://princess-dev.serhiichernenko.com"
 ```
 
 4. If you want real Telegram delivery into local `wrangler dev`, copy and configure the tunnel file:
@@ -204,7 +204,7 @@ Fill `.dev.vars.production` for the production bot:
 BOT_TOKEN="123456:telegram-bot-token"
 TELEGRAM_WEBHOOK_SECRET="replace-with-a-secret-token"
 TELEGRAM_WEBHOOK_PATH="/telegram/princess"
-WORKER_BASE_URL="https://princess.chernenko.dev"
+WORKER_BASE_URL="https://princess.serhiichernenko.com"
 ```
 
 Apply production migrations:
@@ -344,7 +344,7 @@ Production example:
 
 ```sh
 curl -X POST "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/setWebhook" \
-  -d "url=https://princess.chernenko.dev/telegram/princess" \
+  -d "url=https://princess.serhiichernenko.com/telegram/princess" \
   -d "secret_token=replace-with-a-secret-token"
 ```
 
@@ -463,9 +463,10 @@ Flow:
     pnpm run db:copy:production-to-preview --confirm-overwrite-preview
     ```
 
-    The copy is also available as the manual workflow
+    The copy also runs every Monday at 05:00 Europe/Warsaw, and by hand, in the workflow
     [`copy-production-to-preview.yml`](./.github/workflows/copy-production-to-preview.yml)
-    (`main` only, `preview` environment, typed confirmation `OVERWRITE PREVIEW`). It
+    (`main` only, `preview` environment; a manual run needs the typed confirmation
+    `OVERWRITE PREVIEW`, a scheduled run is skipped if the migrations differ). It
     needs the `CLOUDFLARE_API_TOKEN` secret with D1 edit on both databases and the
     `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`, and
     `CLOUDFLARE_PREVIEW_DATABASE_ID` variables. Locally, `CLOUDFLARE_PREVIEW_DATABASE_ID`
@@ -501,7 +502,8 @@ Copy safety (production to preview only, hard-coded direction):
 - After a copy the preview D1 holds production PII (Telegram IDs, names, usernames,
   group titles). Restrict access to it and to preview logs, and define retention.
   Erasure on production does not reach preview until the next copy.
-- Restrict the `preview` GitHub environment to `main` with required reviewers, scope
+- Restrict the `preview` GitHub environment to `main` (required reviewers would
+  make each scheduled run wait for approval), scope
   the token to D1 only (ideally a production-read token for export and a
   preview-edit token for wipe/import), and consider CODEOWNERS or branch protection
   on `.github/workflows/`, `scripts/db/`, and `wrangler.jsonc`.

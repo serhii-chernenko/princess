@@ -24,12 +24,15 @@ export interface WranglerRunResult {
 export type WranglerRunner = (arguments_: string[]) => WranglerRunResult;
 
 export const confirmOverwritePreviewFlag = '--confirm-overwrite-preview';
+export const allowPreviewAheadFlag = '--allow-preview-ahead';
+export const skipOnMigrationMismatchFlag = '--skip-on-migration-mismatch';
 export const migrationsTableName = '__drizzle_migrations';
 export const excludedTableNames = [
     migrationsTableName,
     'telegram_updates',
     'release_announcements',
-    'channel_snapshots'
+    'channel_snapshots',
+    'proposal_requests'
 ];
 export const copiedTablesInInsertOrder = [
     'players',
@@ -45,12 +48,16 @@ const pnpmExecutable = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
 export const parseCopyArguments = (rawArguments: string[]) => {
     const arguments_ = rawArguments.filter(argument => argument !== '--');
     const unknownArguments = arguments_.filter(argument => {
-        return argument !== confirmOverwritePreviewFlag;
+        return (
+            argument !== confirmOverwritePreviewFlag &&
+            argument !== allowPreviewAheadFlag &&
+            argument !== skipOnMigrationMismatchFlag
+        );
     });
 
     if (unknownArguments.length > 0) {
         throw new Error(
-            `Unknown arguments: ${unknownArguments.join(' ')}. Usage: copy-production-to-preview.ts ${confirmOverwritePreviewFlag}`
+            `Unknown arguments: ${unknownArguments.join(' ')}. Usage: copy-production-to-preview.ts ${confirmOverwritePreviewFlag} [${allowPreviewAheadFlag}] [${skipOnMigrationMismatchFlag}]`
         );
     }
 
@@ -60,7 +67,13 @@ export const parseCopyArguments = (rawArguments: string[]) => {
         );
     }
 
-    return { confirmOverwritePreview: true as const };
+    return {
+        confirmOverwritePreview: true as const,
+        allowPreviewAhead: arguments_.includes(allowPreviewAheadFlag),
+        skipOnMigrationMismatch: arguments_.includes(
+            skipOnMigrationMismatchFlag
+        )
+    };
 };
 
 export const assertDistinctCopyDatabases = (
@@ -252,6 +265,8 @@ export interface CopyDependencies {
     productionDatabaseId: string;
     previewDatabaseId: string;
     configPath: string;
+    /** Accept a preview that has extra migrations on top of production's. */
+    allowPreviewAhead?: boolean;
     log: (message: string) => void;
 }
 
@@ -320,16 +335,22 @@ const readTableCounts = (
     );
 };
 
+export class MigrationMismatchError extends Error {}
+
 export const assertMigrationsMatch = (
     productionHashes: string[],
-    previewHashes: string[]
+    previewHashes: string[],
+    allowPreviewAhead = false
 ) => {
+    const lengthMatches = allowPreviewAhead
+        ? productionHashes.length <= previewHashes.length
+        : productionHashes.length === previewHashes.length;
     const matches =
-        productionHashes.length === previewHashes.length &&
+        lengthMatches &&
         productionHashes.every((hash, index) => hash === previewHashes[index]);
 
     if (!matches) {
-        throw new Error(
+        throw new MigrationMismatchError(
             `Preview migrations (${previewHashes.length}) do not match production (${productionHashes.length}). Run "pnpm db:migrate:preview" first.`
         );
     }
@@ -377,7 +398,8 @@ export const copyProductionToPreview = (dependencies: CopyDependencies) => {
 
     assertMigrationsMatch(
         readMigrationHashes(dependencies, 'production'),
-        readMigrationHashes(dependencies, 'preview')
+        readMigrationHashes(dependencies, 'preview'),
+        dependencies.allowPreviewAhead
     );
 
     const temporaryDirectory = fs.mkdtempSync(
@@ -512,7 +534,8 @@ const createSpawnRunner = (
 };
 
 export const runCopyProductionToPreview = (arguments_: string[]) => {
-    parseCopyArguments(arguments_);
+    const { allowPreviewAhead, skipOnMigrationMismatch } =
+        parseCopyArguments(arguments_);
 
     const projectRoot = getProjectRoot();
 
@@ -531,6 +554,7 @@ export const runCopyProductionToPreview = (arguments_: string[]) => {
             productionDatabaseId,
             previewDatabaseId,
             configPath: getWranglerConfigPath(),
+            allowPreviewAhead,
             log: message => {
                 console.log(message);
             }
@@ -541,6 +565,17 @@ export const runCopyProductionToPreview = (arguments_: string[]) => {
                 event: 'production_copied_to_preview',
                 ...summary
             })
+        );
+    } catch (error) {
+        if (
+            !skipOnMigrationMismatch ||
+            !(error instanceof MigrationMismatchError)
+        ) {
+            throw error;
+        }
+
+        console.log(
+            `::notice title=Copy skipped::${error.message} Preview was not modified.`
         );
     } finally {
         fs.rmSync(wranglerLogDirectory, { recursive: true, force: true });
