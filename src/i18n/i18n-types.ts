@@ -111,6 +111,259 @@ type RootTranslation = {
 	 * @param {string} username
 	 */
 	successReset: RequiredParams<'username'>
+	resetLoop: {
+		/**
+		 * A​u​t​o​m​a​t​i​c​ ​s​c​o​r​e​ ​r​e​s​e​t​ ​i​s​ ​o​f​f​.
+		 */
+		statusOff: string
+		/**
+		 * S​c​o​r​e​s​ ​r​e​s​e​t​ ​a​u​t​o​m​a​t​i​c​a​l​l​y​ ​{​s​c​h​e​d​u​l​e​}​.​ ​�​�​
+	​N​e​x​t​ ​r​e​s​e​t​:​ ​{​d​a​t​e​}​,​ ​0​0​:​0​0​ ​K​y​i​v​ ​t​i​m​e​.
+		 * @param {string} date
+		 * @param {string} schedule
+		 */
+		statusOn: RequiredParams<'date' | 'schedule'>
+		schedule: {
+			/**
+			 * e​v​e​r​y​ ​w​e​e​k​ ​(​{​w​e​e​k​d​a​y​}​)
+			 * @param {string} weekday
+			 */
+			weekly: RequiredParams<'weekday'>
+			/**
+			 * e​v​e​r​y​ ​m​o​n​t​h​ ​(​d​a​y​ ​{​d​a​y​}​)
+			 * @param {number} day
+			 */
+			monthly: RequiredParams<'day'>
+			/**
+			 * e​v​e​r​y​ ​y​e​a​r​ ​(​{​d​a​t​e​}​)
+			 * @param {string} date
+			 */
+			yearly: RequiredParams<'date'>
+		}
+		/**
+		 * H​o​w​ ​t​o​ ​s​e​t​ ​i​t​ ​u​p​ ​(​a​d​m​i​n​s​ ​o​n​l​y​)​:​
+	​/​l​o​o​p​ ​w​e​e​k​l​y​ ​-​ ​e​v​e​r​y​ ​M​o​n​d​a​y​
+	​/​l​o​o​p​ ​w​e​e​k​l​y​ ​f​r​i​d​a​y​ ​-​ ​e​v​e​r​y​ ​F​r​i​d​a​y​
+	​/​l​o​o​p​ ​m​o​n​t​h​l​y​ ​-​ ​o​n​ ​t​h​e​ ​1​s​t​
+	​/​l​o​o​p​ ​m​o​n​t​h​l​y​ ​1​5​ ​-​ ​o​n​ ​t​h​e​ ​1​5​t​h​
+	​/​l​o​o​p​ ​y​e​a​r​l​y​ ​-​ ​o​n​ ​1​ ​J​a​n​u​a​r​y​
+	​/​l​o​o​p​ ​y​e​a​r​l​y​ ​2​5​.​1​2​ ​-​ ​o​n​ ​2​5​ ​D​e​c​e​m​b​e​r​ ​(​d​a​y​.​m​o​n​t​h​)​
+	​/​l​o​o​p​ ​o​f​f​ ​-​ ​t​u​r​n​ ​i​t​ ​o​f​f​
+	​/​l​o​o​p​ ​n​o​w​ ​-​ ​r​e​s​e​t​ ​r​i​g​h​t​ ​n​o​w​ ​t​o​ ​s​e​e​ ​h​o​w​ ​i​t​ ​w​o​r​k​s​
+	​
+	​I​f​ ​a​ ​m​o​n​t​h​ ​i​s​ ​s​h​o​r​t​e​r​,​ ​t​h​e​ ​r​e​s​e​t​ ​h​a​p​p​e​n​s​ ​o​n​ ​i​t​s​ ​l​a​s​t​ ​d​a​y​.
+		 */
+		usage: string
+		/**
+		 * I​ ​d​i​d​n​'​t​ ​g​e​t​ ​t​h​a​t​ ​�​�​‍​♀​️
+		 */
+		invalid: string
+		/**
+		 * C​h​o​o​s​e​ ​a​ ​p​e​r​i​o​d​ ​f​i​r​s​t​,​ ​f​o​r​ ​e​x​a​m​p​l​e​ ​/​l​o​o​p​ ​w​e​e​k​l​y
+		 */
+		nowNeedsSchedule: string
+		/**
+		 * N​o​b​o​d​y​ ​h​a​s​ ​a​n​y​ ​p​o​i​n​t​s​ ​y​e​t​,​ ​t​h​e​r​e​ ​i​s​ ​n​o​t​h​i​n​g​ ​t​o​ ​r​e​s​e​t​ ​�​�​‍​♀​️
+		 */
+		nothingToReset: string
+		doneTitle: {
+			/**
+			 * T​h​e​ ​w​e​e​k​ ​i​s​ ​o​v​e​r​!
+			 */
+			weekly: string
+			/**
+			 * T​h​e​ ​m​o​n​t​h​ ​i​s​ ​o​v​e​r​!
+			 */
+			monthly: string
+			/**
+			 * T​h​e​ ​y​e​a​r​ ​i​s​ ​o​v​e​r​!
+			 */
+			yearly: string
+		}
+		winnerTitle: {
+			/**
+			 * P​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​w​e​e​k
+			 */
+			weekly: string
+			/**
+			 * P​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​m​o​n​t​h
+			 */
+			monthly: string
+			/**
+			 * P​r​i​n​c​e​s​s​ ​o​f​ ​t​h​e​ ​y​e​a​r
+			 */
+			yearly: string
+		}
+		winnersTitle: {
+			/**
+			 * P​r​i​n​c​e​s​s​e​s​ ​o​f​ ​t​h​e​ ​w​e​e​k
+			 */
+			weekly: string
+			/**
+			 * P​r​i​n​c​e​s​s​e​s​ ​o​f​ ​t​h​e​ ​m​o​n​t​h
+			 */
+			monthly: string
+			/**
+			 * P​r​i​n​c​e​s​s​e​s​ ​o​f​ ​t​h​e​ ​y​e​a​r
+			 */
+			yearly: string
+		}
+		congrats: {
+			any: {
+				/**
+				 * {​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​c​o​l​l​e​c​t​e​d​ ​s​o​ ​m​a​n​y​ ​c​r​o​w​n​s​ ​t​h​a​t​ ​t​h​e​ ​T​o​w​e​r​ ​o​f​ ​L​o​n​d​o​n​ ​w​a​n​t​s​ ​t​o​ ​b​o​r​r​o​w​ ​a​ ​f​e​w​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * T​h​e​r​e​'​s​ ​a​ ​w​h​o​l​e​ ​t​i​n​ ​o​f​ ​p​e​a​s​ ​u​n​d​e​r​ ​y​o​u​r​ ​m​a​t​t​r​e​s​s​ ​b​y​ ​n​o​w​,​ ​{​n​i​c​k​}​,​ ​m​y​ ​p​r​i​n​c​e​s​s​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​a​t​ ​c​r​o​w​n​ ​h​a​s​ ​g​r​o​w​n​ ​o​n​ ​y​o​u​,​ ​i​t​ ​o​n​l​y​ ​c​o​m​e​s​ ​o​f​f​ ​w​i​t​h​ ​t​h​e​ ​h​a​i​r​d​o​!
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+			}
+			weekly: {
+				/**
+				 * {​n​i​c​k​}​,​ ​a​l​l​ ​w​e​e​k​ ​l​o​n​g​ ​t​h​e​ ​c​r​o​w​n​ ​o​n​l​y​ ​h​a​d​ ​e​y​e​s​ ​f​o​r​ ​y​o​u​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​y​o​u​ ​m​e​l​t​e​d​ ​s​o​ ​m​a​n​y​ ​h​e​a​r​t​s​ ​t​h​i​s​ ​w​e​e​k​ ​t​h​a​t​ ​t​h​e​ ​n​e​i​g​h​b​o​u​r​s​ ​d​o​w​n​s​t​a​i​r​s​ ​a​r​e​ ​c​o​m​p​l​a​i​n​i​n​g​ ​a​b​o​u​t​ ​a​ ​f​l​o​o​d​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​e​ ​w​e​e​k​ ​i​s​ ​o​v​e​r​ ​a​n​d​ ​y​o​u​'​r​e​ ​s​t​i​l​l​ ​t​h​e​ ​p​r​e​t​t​i​e​s​t​!
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​i​t​ ​t​o​o​k​ ​y​o​u​ ​o​n​e​ ​w​e​e​k​ ​t​o​ ​m​a​k​e​ ​e​v​e​r​y​o​n​e​ ​f​a​l​l​ ​f​o​r​ ​y​o​u​,​ ​e​v​e​n​ ​t​h​e​ ​o​n​e​s​ ​w​h​o​ ​o​n​l​y​ ​c​a​m​e​ ​t​o​ ​r​e​a​d​ ​t​h​e​ ​c​h​a​t​!
+				 * @param {string} nick
+				 */
+				line04: RequiredParams<'nick'>
+				/**
+				 * T​h​e​ ​m​a​g​i​c​ ​m​i​r​r​o​r​ ​w​a​n​t​s​ ​a​ ​d​a​y​ ​o​f​f​,​ ​{​n​i​c​k​}​,​ ​i​t​ ​s​p​e​n​t​ ​a​l​l​ ​w​e​e​k​ ​r​e​p​e​a​t​i​n​g​ ​t​h​a​t​ ​y​o​u​'​r​e​ ​t​h​e​ ​f​a​i​r​e​s​t​!
+				 * @param {string} nick
+				 */
+				line05: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​w​e​'​v​e​ ​t​a​l​k​e​d​ ​a​b​o​u​t​ ​n​o​t​h​i​n​g​ ​b​u​t​ ​y​o​u​ ​a​l​l​ ​w​e​e​k​!
+				 * @param {string} nick
+				 */
+				line06: RequiredParams<'nick'>
+				/**
+				 * W​e​ ​l​o​o​k​e​d​ ​a​l​l​ ​w​e​e​k​,​ ​{​n​i​c​k​}​,​ ​a​n​d​ ​f​o​u​n​d​ ​n​o​ ​o​n​e​ ​p​r​e​t​t​i​e​r​ ​t​h​a​n​ ​y​o​u​!
+				 * @param {string} nick
+				 */
+				line07: RequiredParams<'nick'>
+			}
+			monthly: {
+				/**
+				 * F​l​y​ ​m​e​ ​t​o​ ​t​h​e​ ​m​o​o​n​?​ ​N​o​ ​n​e​e​d​,​ ​{​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​b​e​e​n​ ​s​h​i​n​i​n​g​ ​r​i​g​h​t​ ​h​e​r​e​ ​a​l​l​ ​m​o​n​t​h​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​f​t​e​r​ ​a​ ​m​o​n​t​h​ ​t​o​g​e​t​h​e​r​ ​t​h​e​ ​t​h​r​o​n​e​ ​i​s​ ​s​o​ ​u​s​e​d​ ​t​o​ ​y​o​u​ ​t​h​a​t​ ​i​t​ ​w​o​n​'​t​ ​l​e​t​ ​a​n​y​o​n​e​ ​e​l​s​e​ ​s​i​t​ ​d​o​w​n​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​w​h​o​l​e​ ​m​o​n​t​h​ ​o​n​ ​t​h​e​ ​t​h​r​o​n​e​!​ ​S​h​a​l​l​ ​w​e​ ​f​e​t​c​h​ ​y​o​u​ ​a​ ​c​u​s​h​i​o​n​?
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​e​ ​s​t​o​r​y​t​e​l​l​e​r​s​ ​f​i​l​l​e​d​ ​e​v​e​r​y​ ​n​o​t​e​b​o​o​k​ ​w​r​i​t​i​n​g​ ​a​b​o​u​t​ ​y​o​u​ ​t​h​i​s​ ​m​o​n​t​h​ ​a​n​d​ ​r​a​n​ ​o​u​t​ ​t​o​ ​b​u​y​ ​m​o​r​e​!
+				 * @param {string} nick
+				 */
+				line04: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​i​s​ ​m​o​n​t​h​'​s​ ​r​e​n​t​ ​f​o​r​ ​t​h​e​ ​t​h​r​o​n​e​ ​i​s​ ​p​a​i​d​ ​i​n​ ​k​i​s​s​e​s​,​ ​t​h​e​ ​p​a​l​a​c​e​ ​k​e​y​s​ ​a​r​e​ ​y​o​u​r​s​!
+				 * @param {string} nick
+				 */
+				line05: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​t​h​a​t​ ​c​r​o​w​n​ ​h​a​s​ ​f​i​t​t​e​d​ ​y​o​u​ ​l​i​k​e​ ​a​ ​g​l​o​v​e​ ​a​l​l​ ​m​o​n​t​h​!
+				 * @param {string} nick
+				 */
+				line06: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​w​e​'​v​e​ ​b​e​e​n​ ​a​d​m​i​r​i​n​g​ ​y​o​u​ ​a​l​l​ ​m​o​n​t​h​ ​a​n​d​ ​s​t​i​l​l​ ​c​a​n​'​t​ ​g​e​t​ ​e​n​o​u​g​h​!
+				 * @param {string} nick
+				 */
+				line07: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​m​o​n​t​h​ ​o​n​,​ ​a​n​d​ ​w​e​'​r​e​ ​s​t​i​l​l​ ​n​o​t​ ​u​s​e​d​ ​t​o​ ​h​o​w​ ​g​o​r​g​e​o​u​s​ ​y​o​u​ ​a​r​e​!
+				 * @param {string} nick
+				 */
+				line08: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​m​o​n​t​h​ ​i​n​ ​t​h​e​ ​c​r​o​w​n​ ​a​n​d​ ​s​t​i​l​l​ ​n​o​ ​a​i​r​s​ ​a​n​d​ ​g​r​a​c​e​s​.​ ​Y​o​u​'​r​e​ ​a​ ​g​e​m​ ​o​f​ ​a​ ​p​r​i​n​c​e​s​s​!
+				 * @param {string} nick
+				 */
+				line09: RequiredParams<'nick'>
+			}
+			yearly: {
+				/**
+				 * {​n​i​c​k​}​,​ ​i​t​ ​r​a​i​n​e​d​ ​a​l​l​ ​y​e​a​r​,​ ​a​n​d​ ​w​e​ ​n​e​v​e​r​ ​n​o​t​i​c​e​d​,​ ​b​e​c​a​u​s​e​ ​w​e​ ​h​a​d​ ​y​o​u​!
+				 * @param {string} nick
+				 */
+				line01: RequiredParams<'nick'>
+				/**
+				 * T​w​e​l​v​e​ ​m​o​n​t​h​s​,​ ​t​w​e​l​v​e​ ​p​o​i​n​t​s​ ​f​r​o​m​ ​e​v​e​r​y​ ​j​u​r​y​:​ ​{​n​i​c​k​}​,​ ​y​o​u​'​v​e​ ​w​o​n​ ​o​u​r​ ​E​u​r​o​v​i​s​i​o​n​!
+				 * @param {string} nick
+				 */
+				line02: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​e​v​e​r​y​t​h​i​n​g​ ​g​o​t​ ​p​r​i​c​i​e​r​ ​t​h​i​s​ ​y​e​a​r​,​ ​b​u​t​ ​y​o​u​ ​w​e​r​e​ ​p​r​i​c​e​l​e​s​s​ ​a​l​l​ ​a​l​o​n​g​!
+				 * @param {string} nick
+				 */
+				line03: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​f​u​l​l​ ​y​e​a​r​ ​a​s​ ​a​ ​p​r​i​n​c​e​s​s​ ​g​o​e​s​ ​o​n​ ​y​o​u​r​ ​C​V​,​ ​t​h​e​ ​w​h​o​l​e​ ​c​h​a​t​ ​w​i​l​l​ ​b​e​ ​y​o​u​r​ ​r​e​f​e​r​e​n​c​e​!
+				 * @param {string} nick
+				 */
+				line04: RequiredParams<'nick'>
+				/**
+				 * {​n​i​c​k​}​,​ ​a​ ​c​a​l​e​n​d​a​r​ ​h​a​s​ ​3​6​5​ ​d​a​y​s​,​ ​a​n​d​ ​e​v​e​r​y​ ​s​i​n​g​l​e​ ​o​n​e​ ​n​e​e​d​s​ ​y​o​u​r​ ​p​h​o​t​o​!
+				 * @param {string} nick
+				 */
+				line05: RequiredParams<'nick'>
+			}
+		}
+		/**
+		 * <​s​t​r​o​n​g​>​{​t​i​t​l​e​}​ ​�​�​<​/​s​t​r​o​n​g​>​
+	​
+	​{​w​i​n​n​e​r​T​i​t​l​e​}​:​
+	​
+	​�​�​ ​<​s​t​r​o​n​g​>​{​w​i​n​n​e​r​}​<​/​s​t​r​o​n​g​>​
+	​
+	​<​e​m​>​{​c​o​n​g​r​a​t​s​}​<​/​e​m​>​
+	​
+	​<​s​t​r​o​n​g​>​R​e​s​u​l​t​s​ ​�​�​<​/​s​t​r​o​n​g​>​
+	​{​t​o​p​}​
+	​
+	​S​c​o​r​e​s​ ​a​r​e​ ​b​a​c​k​ ​t​o​ ​z​e​r​o​ ​a​n​d​ ​t​h​e​ ​g​a​m​e​ ​g​o​e​s​ ​o​n​!​
+	​N​e​x​t​ ​r​e​s​e​t​:​ ​{​d​a​t​e​}​
+	​
+	​A​n​ ​a​d​m​i​n​ ​c​a​n​ ​b​r​i​n​g​ ​t​h​e​ ​s​c​o​r​e​s​ ​b​a​c​k​ ​w​i​t​h​ ​/​r​e​s​t​o​r​e​@​{​u​s​e​r​n​a​m​e​}​ ​w​i​t​h​i​n​ ​7​ ​d​a​y​s​.
+		 * @param {string} congrats
+		 * @param {string} date
+		 * @param {string} title
+		 * @param {string} top
+		 * @param {string} username
+		 * @param {string} winner
+		 * @param {string} winnerTitle
+		 */
+		done: RequiredParams<'congrats' | 'date' | 'title' | 'top' | 'username' | 'winner' | 'winnerTitle'>
+	}
 	/**
 	 * T​h​e​ ​g​a​m​e​ ​i​s​ ​p​a​u​s​e​d​ ​⏸​️​ ​P​l​a​y​e​r​s​ ​a​n​d​ ​s​c​o​r​e​s​ ​a​r​e​ ​k​e​p​t​.​
 ​T​o​ ​r​e​s​u​m​e​,​ ​a​n​ ​a​d​m​i​n​ ​r​u​n​s​ ​/​s​t​a​r​t​.
@@ -269,6 +522,10 @@ type RootTranslation = {
 		 * /​r​e​s​e​t​ ​-​ ​R​e​s​e​t​ ​p​l​a​y​e​r​ ​s​c​o​r​e​s​ ​(​c​a​n​ ​b​e​ ​u​n​d​o​n​e​ ​w​i​t​h​ ​/​r​e​s​t​o​r​e​)
 		 */
 		reset: string
+		/**
+		 * /​l​o​o​p​ ​-​ ​R​e​s​e​t​ ​s​c​o​r​e​s​ ​a​u​t​o​m​a​t​i​c​a​l​l​y​ ​e​v​e​r​y​ ​w​e​e​k​,​ ​m​o​n​t​h​ ​o​r​ ​y​e​a​r
+		 */
+		loop: string
 		/**
 		 * /​s​t​o​p​ ​-​ ​P​a​u​s​e​ ​t​h​e​ ​g​a​m​e​ ​(​d​a​t​a​ ​i​s​ ​k​e​p​t​)
 		 */
@@ -586,6 +843,41 @@ type RootTranslation = {
 		 * @param {string} nick
 		 */
 		line19: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​l​i​k​e​ ​a​ ​S​u​n​d​a​y​ ​r​o​a​s​t​:​ ​w​o​r​t​h​ ​w​a​i​t​i​n​g​ ​f​o​r​ ​a​l​l​ ​w​e​e​k​!
+		 * @param {string} nick
+		 */
+		line20: RequiredParams<'nick'>
+		/**
+		 * J​a​m​ ​f​i​r​s​t​ ​o​r​ ​c​r​e​a​m​ ​f​i​r​s​t​?​ ​Y​o​u​ ​f​i​r​s​t​,​ ​{​n​i​c​k​}​!
+		 * @param {string} nick
+		 */
+		line21: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​s​u​c​h​ ​a​ ​k​i​t​t​y​ ​t​h​a​t​ ​e​v​e​n​ ​P​u​s​s​ ​i​n​ ​B​o​o​t​s​ ​t​o​o​k​ ​h​i​s​ ​h​a​t​ ​o​f​f​ ​t​o​ ​y​o​u​!
+		 * @param {string} nick
+		 */
+		line22: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​e​v​e​n​ ​i​f​ ​y​o​u​ ​l​e​a​v​e​ ​m​e​ ​o​n​ ​r​e​a​d​,​ ​I​'​l​l​ ​f​r​a​m​e​ ​t​h​o​s​e​ ​t​w​o​ ​b​l​u​e​ ​t​i​c​k​s​!
+		 * @param {string} nick
+		 */
+		line23: RequiredParams<'nick'>
+		/**
+		 * R​o​s​e​s​ ​a​r​e​ ​r​e​d​,​ ​v​i​o​l​e​t​s​ ​a​r​e​ ​b​l​u​e​,​ ​{​n​i​c​k​}​,​ ​t​h​e​ ​w​h​o​l​e​ ​C​h​e​l​s​e​a​ ​F​l​o​w​e​r​ ​S​h​o​w​ ​h​a​s​ ​n​o​t​h​i​n​g​ ​o​n​ ​y​o​u​!
+		 * @param {string} nick
+		 */
+		line24: RequiredParams<'nick'>
+		/**
+		 * {​n​i​c​k​}​,​ ​y​o​u​'​r​e​ ​n​o​t​ ​j​u​s​t​ ​a​ ​c​r​u​m​p​e​t​,​ ​y​o​u​'​r​e​ ​t​h​e​ ​w​h​o​l​e​ ​B​a​k​e​ ​O​f​f​ ​t​e​n​t​!
+		 * @param {string} nick
+		 */
+		line25: RequiredParams<'nick'>
+		/**
+		 * H​e​r​e​ ​c​o​m​e​s​ ​t​h​e​ ​s​u​n​,​ ​{​n​i​c​k​}​,​ ​a​n​d​ ​i​t​'​s​ ​a​s​k​i​n​g​ ​y​o​u​ ​f​o​r​ ​t​i​p​s​ ​o​n​ ​h​o​w​ ​t​o​ ​s​h​i​n​e​!
+		 * @param {string} nick
+		 */
+		line26: RequiredParams<'nick'>
 	}
 	/**
 	 * <​s​t​r​o​n​g​>​Q​u​e​s​t​i​o​n​s​ ​a​n​d​ ​a​n​s​w​e​r​s​:​<​/​s​t​r​o​n​g​>​
@@ -664,6 +956,20 @@ type RootTranslation = {
 			​-​ ​B​e​f​o​r​e​ ​/​r​e​s​e​t​ ​a​n​d​ ​/​f​o​r​g​e​t​ ​t​h​e​ ​b​o​t​ ​a​u​t​o​m​a​t​i​c​a​l​l​y​ ​k​e​e​p​s​ ​a​ ​b​a​c​k​u​p​ ​f​o​r​ ​7​ ​d​a​y​s​.​
 			​-​ ​A​n​ ​a​d​m​i​n​ ​c​a​n​ ​r​u​n​ ​/​r​e​s​t​o​r​e​ ​t​o​ ​b​r​i​n​g​ ​b​a​c​k​ ​t​h​e​ ​l​a​t​e​s​t​ ​b​a​c​k​u​p​.​
 			​-​ ​I​n​ ​g​r​o​u​p​s​ ​w​r​i​t​e​ ​/​s​t​o​p​,​ ​/​r​e​s​e​t​,​ ​/​f​o​r​g​e​t​ ​a​n​d​ ​/​r​e​s​t​o​r​e​ ​w​i​t​h​ ​t​h​e​ ​@​u​s​e​r​n​a​m​e​ ​o​f​ ​t​h​e​ ​b​o​t​,​ ​f​o​r​ ​e​x​a​m​p​l​e​ ​/​s​t​o​p​@​b​o​t​_​u​s​e​r​n​a​m​e​.​ ​I​n​ ​g​r​o​u​p​s​ ​w​i​t​h​ ​s​e​v​e​r​a​l​ ​b​o​t​s​ ​T​e​l​e​g​r​a​m​ ​u​s​u​a​l​l​y​ ​a​d​d​s​ ​i​t​ ​a​u​t​o​m​a​t​i​c​a​l​l​y​ ​w​h​e​n​ ​y​o​u​ ​p​i​c​k​ ​t​h​e​ ​c​o​m​m​a​n​d​ ​f​r​o​m​ ​t​h​e​ ​m​e​n​u​.
+				 */
+				answer: string
+			}
+			inactivity: {
+				/**
+				 * D​o​e​s​ ​t​h​e​ ​b​o​t​ ​k​e​e​p​ ​t​h​e​ ​g​r​o​u​p​ ​d​a​t​a​ ​i​f​ ​n​o​b​o​d​y​ ​p​l​a​y​s​?
+				 */
+				question: string
+				/**
+				 * -​ ​I​f​ ​t​h​e​r​e​ ​h​a​s​ ​b​e​e​n​ ​n​o​ ​d​r​a​w​ ​f​o​r​ ​m​o​r​e​ ​t​h​a​n​ ​3​ ​m​o​n​t​h​s​,​ ​t​h​e​ ​b​o​t​ ​d​e​l​e​t​e​s​ ​t​h​e​ ​g​r​o​u​p​ ​d​a​t​a​:​ ​p​l​a​y​e​r​s​,​ ​s​c​o​r​e​s​ ​a​n​d​ ​h​i​s​t​o​r​y​.​ ​T​h​e​ ​T​e​l​e​g​r​a​m​ ​g​r​o​u​p​ ​i​t​s​e​l​f​ ​s​t​a​y​s​.​
+			​-​ ​I​f​ ​t​h​e​r​e​ ​h​a​s​ ​n​e​v​e​r​ ​b​e​e​n​ ​a​ ​d​r​a​w​,​ ​t​h​e​ ​3​ ​m​o​n​t​h​s​ ​c​o​u​n​t​ ​f​r​o​m​ ​t​h​e​ ​d​a​y​ ​t​h​e​ ​b​o​t​ ​w​a​s​ ​a​d​d​e​d​.​
+			​-​ ​/​r​e​s​t​o​r​e​ ​c​a​n​n​o​t​ ​b​r​i​n​g​ ​t​h​i​s​ ​d​a​t​a​ ​b​a​c​k​.​
+			​-​ ​T​o​ ​k​e​e​p​ ​t​h​e​ ​d​a​t​a​,​ ​r​u​n​ ​a​ ​d​r​a​w​ ​o​r​ ​p​a​u​s​e​ ​t​h​e​ ​g​a​m​e​ ​w​i​t​h​ ​/​s​t​o​p​ ​a​n​d​ ​t​h​e​ ​b​o​t​ ​n​a​m​e​.​ ​D​a​t​a​ ​o​f​ ​p​a​u​s​e​d​ ​g​r​o​u​p​s​ ​i​s​ ​n​o​t​ ​d​e​l​e​t​e​d​.​
+			​-​ ​T​o​ ​s​t​a​r​t​ ​a​g​a​i​n​ ​a​f​t​e​r​ ​t​h​e​ ​d​e​l​e​t​i​o​n​,​ ​r​u​n​ ​/​s​t​a​r​t​.
 				 */
 				answer: string
 			}
@@ -803,6 +1109,223 @@ Wait <strong>{hours}</strong> more {label}! 🙅‍♀️
 Changed your mind? An admin can bring them back with /restore@{username} within 7 days.
 	 */
 	successReset: (arg: { username: string }) => LocalizedString
+	resetLoop: {
+		/**
+		 * Automatic score reset is off.
+		 */
+		statusOff: () => LocalizedString
+		/**
+		 * Scores reset automatically {schedule}. 🔁
+	Next reset: {date}, 00:00 Kyiv time.
+		 */
+		statusOn: (arg: { date: string, schedule: string }) => LocalizedString
+		schedule: {
+			/**
+			 * every week ({weekday})
+			 */
+			weekly: (arg: { weekday: string }) => LocalizedString
+			/**
+			 * every month (day {day})
+			 */
+			monthly: (arg: { day: number }) => LocalizedString
+			/**
+			 * every year ({date})
+			 */
+			yearly: (arg: { date: string }) => LocalizedString
+		}
+		/**
+		 * How to set it up (admins only):
+	/loop weekly - every Monday
+	/loop weekly friday - every Friday
+	/loop monthly - on the 1st
+	/loop monthly 15 - on the 15th
+	/loop yearly - on 1 January
+	/loop yearly 25.12 - on 25 December (day.month)
+	/loop off - turn it off
+	/loop now - reset right now to see how it works
+
+	If a month is shorter, the reset happens on its last day.
+		 */
+		usage: () => LocalizedString
+		/**
+		 * I didn't get that 🤷‍♀️
+		 */
+		invalid: () => LocalizedString
+		/**
+		 * Choose a period first, for example /loop weekly
+		 */
+		nowNeedsSchedule: () => LocalizedString
+		/**
+		 * Nobody has any points yet, there is nothing to reset 🤷‍♀️
+		 */
+		nothingToReset: () => LocalizedString
+		doneTitle: {
+			/**
+			 * The week is over!
+			 */
+			weekly: () => LocalizedString
+			/**
+			 * The month is over!
+			 */
+			monthly: () => LocalizedString
+			/**
+			 * The year is over!
+			 */
+			yearly: () => LocalizedString
+		}
+		winnerTitle: {
+			/**
+			 * Princess of the week
+			 */
+			weekly: () => LocalizedString
+			/**
+			 * Princess of the month
+			 */
+			monthly: () => LocalizedString
+			/**
+			 * Princess of the year
+			 */
+			yearly: () => LocalizedString
+		}
+		winnersTitle: {
+			/**
+			 * Princesses of the week
+			 */
+			weekly: () => LocalizedString
+			/**
+			 * Princesses of the month
+			 */
+			monthly: () => LocalizedString
+			/**
+			 * Princesses of the year
+			 */
+			yearly: () => LocalizedString
+		}
+		congrats: {
+			any: {
+				/**
+				 * {nick}, you've collected so many crowns that the Tower of London wants to borrow a few!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * There's a whole tin of peas under your mattress by now, {nick}, my princess!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, that crown has grown on you, it only comes off with the hairdo!
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+			}
+			weekly: {
+				/**
+				 * {nick}, all week long the crown only had eyes for you!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, you melted so many hearts this week that the neighbours downstairs are complaining about a flood!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, the week is over and you're still the prettiest!
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, it took you one week to make everyone fall for you, even the ones who only came to read the chat!
+				 */
+				line04: (arg: { nick: string }) => LocalizedString
+				/**
+				 * The magic mirror wants a day off, {nick}, it spent all week repeating that you're the fairest!
+				 */
+				line05: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, we've talked about nothing but you all week!
+				 */
+				line06: (arg: { nick: string }) => LocalizedString
+				/**
+				 * We looked all week, {nick}, and found no one prettier than you!
+				 */
+				line07: (arg: { nick: string }) => LocalizedString
+			}
+			monthly: {
+				/**
+				 * Fly me to the moon? No need, {nick}, you've been shining right here all month!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, after a month together the throne is so used to you that it won't let anyone else sit down!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a whole month on the throne! Shall we fetch you a cushion?
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, the storytellers filled every notebook writing about you this month and ran out to buy more!
+				 */
+				line04: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, this month's rent for the throne is paid in kisses, the palace keys are yours!
+				 */
+				line05: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, that crown has fitted you like a glove all month!
+				 */
+				line06: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, we've been admiring you all month and still can't get enough!
+				 */
+				line07: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a month on, and we're still not used to how gorgeous you are!
+				 */
+				line08: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a month in the crown and still no airs and graces. You're a gem of a princess!
+				 */
+				line09: (arg: { nick: string }) => LocalizedString
+			}
+			yearly: {
+				/**
+				 * {nick}, it rained all year, and we never noticed, because we had you!
+				 */
+				line01: (arg: { nick: string }) => LocalizedString
+				/**
+				 * Twelve months, twelve points from every jury: {nick}, you've won our Eurovision!
+				 */
+				line02: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, everything got pricier this year, but you were priceless all along!
+				 */
+				line03: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a full year as a princess goes on your CV, the whole chat will be your reference!
+				 */
+				line04: (arg: { nick: string }) => LocalizedString
+				/**
+				 * {nick}, a calendar has 365 days, and every single one needs your photo!
+				 */
+				line05: (arg: { nick: string }) => LocalizedString
+			}
+		}
+		/**
+		 * <strong>{title} 🎉</strong>
+
+	{winnerTitle}:
+
+	👸 <strong>{winner}</strong>
+
+	<em>{congrats}</em>
+
+	<strong>Results 👑</strong>
+	{top}
+
+	Scores are back to zero and the game goes on!
+	Next reset: {date}
+
+	An admin can bring the scores back with /restore@{username} within 7 days.
+		 */
+		done: (arg: { congrats: string, date: string, title: string, top: string, username: string, winner: string, winnerTitle: string }) => LocalizedString
+	}
 	/**
 	 * The game is paused ⏸️ Players and scores are kept.
 To resume, an admin runs /start.
@@ -948,6 +1471,10 @@ Players: <strong>{players}</strong>
 		 * /reset - Reset player scores (can be undone with /restore)
 		 */
 		reset: () => LocalizedString
+		/**
+		 * /loop - Reset scores automatically every week, month or year
+		 */
+		loop: () => LocalizedString
 		/**
 		 * /stop - Pause the game (data is kept)
 		 */
@@ -1242,6 +1769,34 @@ Players: <strong>{players}</strong>
 		 * {nick}, without you a warm summer night feels cold as winter!
 		 */
 		line19: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, you're like a Sunday roast: worth waiting for all week!
+		 */
+		line20: (arg: { nick: string }) => LocalizedString
+		/**
+		 * Jam first or cream first? You first, {nick}!
+		 */
+		line21: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, you're such a kitty that even Puss in Boots took his hat off to you!
+		 */
+		line22: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, even if you leave me on read, I'll frame those two blue ticks!
+		 */
+		line23: (arg: { nick: string }) => LocalizedString
+		/**
+		 * Roses are red, violets are blue, {nick}, the whole Chelsea Flower Show has nothing on you!
+		 */
+		line24: (arg: { nick: string }) => LocalizedString
+		/**
+		 * {nick}, you're not just a crumpet, you're the whole Bake Off tent!
+		 */
+		line25: (arg: { nick: string }) => LocalizedString
+		/**
+		 * Here comes the sun, {nick}, and it's asking you for tips on how to shine!
+		 */
+		line26: (arg: { nick: string }) => LocalizedString
 	}
 	/**
 	 * <strong>Questions and answers:</strong>
@@ -1313,6 +1868,20 @@ Players: <strong>{players}</strong>
 			- Before /reset and /forget the bot automatically keeps a backup for 7 days.
 			- An admin can run /restore to bring back the latest backup.
 			- In groups write /stop, /reset, /forget and /restore with the @username of the bot, for example /stop@bot_username. In groups with several bots Telegram usually adds it automatically when you pick the command from the menu.
+				 */
+				answer: () => LocalizedString
+			}
+			inactivity: {
+				/**
+				 * Does the bot keep the group data if nobody plays?
+				 */
+				question: () => LocalizedString
+				/**
+				 * - If there has been no draw for more than 3 months, the bot deletes the group data: players, scores and history. The Telegram group itself stays.
+			- If there has never been a draw, the 3 months count from the day the bot was added.
+			- /restore cannot bring this data back.
+			- To keep the data, run a draw or pause the game with /stop and the bot name. Data of paused groups is not deleted.
+			- To start again after the deletion, run /start.
 				 */
 				answer: () => LocalizedString
 			}

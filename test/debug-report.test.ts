@@ -20,6 +20,11 @@ const registeredInfo: ChannelDebugInfo = {
         botAdminStatus: 'admin',
         botAdminCheckedAt: new Date('2026-10-01T01:00:00.000Z'),
         stoppedAt: null,
+        resumedAt: null,
+        resetLoopPeriod: null,
+        resetLoopDay: null,
+        resetLoopMonth: null,
+        nextResetAt: null,
         createdAt: new Date('2026-09-01T10:00:00.000Z')
     },
     memberCounts: { total: 5, active: 4, autoJoined: 3 },

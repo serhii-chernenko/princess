@@ -3,7 +3,13 @@ import { after, before, beforeEach, describe, it } from 'node:test';
 
 import { Effect } from 'effect';
 
-import { createD1Harness, type D1Harness } from './d1-harness';
+import { getMessages } from '../../src/bot/content/messages';
+import { createGameService } from '../../src/bot/services/game-service';
+import {
+    createD1Harness,
+    seedGeneratedPlayers,
+    type D1Harness
+} from './d1-harness';
 
 const racerCount = 15;
 const incrementCount = 20;
@@ -70,7 +76,7 @@ describe('Daily vote state on D1', () => {
         );
     });
 
-    it('lets exactly one concurrent claim win against an existing timestamp and supports restore and reset', async () => {
+    it('lets exactly one concurrent claim win against an existing timestamp and supports restore', async () => {
         const channel = await createChannel();
         const previous = new Date(1_700_000_000_000);
         const channels = harness.repositories.channels;
@@ -105,13 +111,77 @@ describe('Daily vote state on D1', () => {
 
         assert.equal(restoredWithWrongClaim, null);
         assert.equal(restored?.lastVoteAt?.getTime(), previous.getTime());
+    });
 
-        await Effect.runPromise(channels.resetChannelRun(channel.id));
-        const reset = await Effect.runPromise(
-            channels.findChannelByTelegramChatId(-1001)
-        );
+    it('keeps daily draws going after /run without enough players', async () => {
+        const chatId = -1001;
+        const previous = new Date(1_700_000_000_000);
+        const runAt = new Date(previous.getTime() + 48 * 60 * 60 * 1000);
+        const channel = await createChannel();
+        const channels = harness.repositories.channels;
+        const game = createGameService(harness.env);
+        const present = new Set<number>();
+        const reader = {
+            async getChatMember(_chatId: number, userId: number) {
+                return {
+                    status: present.has(userId) ? 'member' : 'left',
+                    user: {
+                        id: userId,
+                        is_bot: false,
+                        first_name: `User${userId}`
+                    }
+                } as never;
+            }
+        };
+        const run = (type: 'manual' | 'auto', actorId: number) => {
+            return game.runVote(
+                chatId,
+                actorId,
+                runAt,
+                reader,
+                type,
+                false,
+                'en'
+            );
+        };
+        const readLastVoteAt = async () => {
+            const stored = await Effect.runPromise(
+                channels.findChannelByTelegramChatId(chatId)
+            );
 
-        assert.equal(reset?.lastVoteAt, null);
+            return stored?.lastVoteAt?.getTime();
+        };
+
+        await seedGeneratedPlayers(harness, 2);
+        await harness.env.DB.prepare(
+            `INSERT INTO channel_members (channel_id, player_id, created_at, updated_at)
+            SELECT ?, id, 0, 0 FROM players`
+        )
+            .bind(channel.id)
+            .run();
+        await Effect.runPromise(channels.touchChannelRun(channel.id, previous));
+
+        const { results } = await harness.env.DB.prepare(
+            'SELECT telegram_user_id AS id FROM players ORDER BY id'
+        ).all<{ id: number }>();
+        const userIds = results.map(row => row.id);
+
+        await assert.rejects(run('manual', userIds[0]!), {
+            message: getMessages('en').playersNotFound()
+        });
+        assert.equal(await readLastVoteAt(), previous.getTime());
+
+        present.add(userIds[0]!);
+        await assert.rejects(run('manual', userIds[0]!), {
+            message: getMessages('en').playersNotEnough()
+        });
+        assert.equal(await readLastVoteAt(), previous.getTime());
+
+        present.add(userIds[1]!);
+        const drawn = await run('auto', userIds[0]!);
+
+        assert.equal(drawn.eligibleCount, 2);
+        assert.equal(await readLastVoteAt(), runAt.getTime());
     });
 
     it('applies concurrent score increments atomically', async () => {

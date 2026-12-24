@@ -519,9 +519,8 @@ Limitations:
   protected only by the same secret gating (webhook secret header and path), so keep
   those secrets strong.
 
-Scheduled cleanup defaults to `false` for production and previews. Keep it disabled until
-the deletion set is reviewed: generate a fresh stale-channel/orphan-player review set, take a D1
-bookmark/export, and approve the deletion set explicitly.
+Scheduled cleanup is on in production and off in previews. The daily cron deletes groups with no
+draw for more than 3 months (92 days); see [docs/OPERATIONS.md](./docs/OPERATIONS.md#inactive-group-cleanup).
 
 ## Operator note
 

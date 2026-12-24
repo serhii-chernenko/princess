@@ -28,7 +28,7 @@ No secret values appear here, only names and file locations.
 | Preview D1        | `princess-preview` (`b9a13fb8-8745-4d33-a5a2-f067b7b35220`)                                                                                                                                                                                 |
 | Production queues | `princess-release-announcements` (producer and consumer) with dead-letter queue `princess-release-announcements-dlq`                                                                                                                        |
 | Preview queue     | `princess-preview-release-announcements` (producer only, nothing consumes it)                                                                                                                                                               |
-| Production crons  | `0 0 * * *` (daily maintenance), `*/10 * * * *` (release broadcast)                                                                                                                                                                         |
+| Production crons  | `0 0 * * *` (daily maintenance), `*/10 * * * *` (release broadcast, `/loop` score resets)                                                                                                                                                   |
 | Account           | Cloudflare account `5396970bbe7f97f2d01c5b759444cd40`, Workers Paid plan (required: a vote in a large group exceeds the 50 subrequest limit of the Free plan)                                                                               |
 | Bots              | Production bot (the main princess bot) and the preview bot, Telegram handle `@princess_debug_bot`                                                                                                                                           |
 | Legacy data       | MongoDB Atlas is kept only as a backup source. Daily backups stopped on 2026-09-30: princess was removed from the `backup-dbs` workflow and the `princess-db` repo is archived (read-only; last snapshot `d97cd8e`, the post-freeze export) |
@@ -530,6 +530,26 @@ pnpm db:query:preview --command "select count(*) from channels"
 
 Production queries are live: prefer `select`.
 
+### Scheduled score resets (`/loop`)
+
+A group admin sets the schedule with `/loop weekly [day]`, `/loop monthly [1-31]` or `/loop yearly [DD.MM]`. The arguments work in English and Ukrainian whatever `/lang` is set to. The defaults are Monday, the 1st and 1 January. `/loop off` clears it, and `/loop` shows it to anyone. Unlike `/reset`, `/loop` does not need the `@botname` suffix.
+
+The schedule lives in `channels.reset_loop_period`, `reset_loop_day`, `reset_loop_month` and `next_reset_at` (ms timestamp). `next_reset_at` is always a midnight in the `Europe/Kyiv` time zone. A day that a month does not have falls on its last day.
+
+The `*/10` cron takes at most 50 due groups per run. For each group it first moves `next_reset_at` to the next date, so parallel runs cannot reset twice, then saves a `reset` snapshot, zeroes the scores and posts the results. If the reset fails, the old date is put back and the next run retries. Unlike `/reset`, `last_vote_at` is kept, so the automatic votes go on. A paused group, or a group where nobody has points, is skipped without a message and waits for the next date. A group over the snapshot limits is not reset and gets a message.
+
+`/restore` keeps the current schedule of the group. After `/forget` the schedule comes from the snapshot, with a new next date.
+
+Testing:
+
+- Anywhere, previews included: set a schedule and run `/loop now`. It runs the same reset and the same message at once and does not move the next date. `/restore` undoes it.
+- The cron path, locally only (previews have no cron): make the group due, start the Worker with `pnpm worker:dev:raw --test-scheduled`, then call the cron:
+
+```sh
+pnpm db:query:local --command "update channels set next_reset_at = 0 where next_reset_at is not null"
+curl "http://localhost:8787/__scheduled?cron=*/10+*+*+*+*"
+```
+
 ### Restoring a group's data
 
 `/reset` and `/forget` first save a snapshot of the group in `channel_snapshots`: the channel row, every member with score and flags, and the full vote history, keyed by Telegram user id. A snapshot expires after 7 days. Expired rows are pruned on every snapshot insert and by the daily cron (not gated by `ENABLE_SCHEDULED_CLEANUP`), and `/restore` ignores them even before they are pruned. A group whose snapshot would exceed about 1.9 MB or need more than 900 restore statements is refused for `/reset` and `/forget` and logs `channel_snapshot_too_large`.
@@ -571,11 +591,24 @@ Last resort when no usable snapshot exists: D1 Time Travel. It restores the whol
 5. `pnpm exec wrangler d1 time-travel restore princess-production --env production --bookmark <bookmark from step 1>` to return to the present.
 6. Re-insert the exported rows.
 
+### Inactive group cleanup
+
+The daily cron (`0 0 * * *`, UTC) deletes groups with no draw for more than 3 months (92 days). The time counts from the latest of: `last_vote_at`, the newest `vote_wins.won_at`, `created_at` and `resumed_at` (set by `/start` after a pause and by `/restore`). So a group that never had a draw is deleted 92 days after it was added. Paused groups (`stopped_at` set) are never deleted.
+
+Members, scores, win history and announcement rows go with the group, and players left in no group are deleted too. No snapshot is saved, so `/restore` cannot bring such a group back: only D1 Time Travel can. To stop the cleanup, set `ENABLE_SCHEDULED_CLEANUP` to `"false"` in the production `vars` of `wrangler.jsonc` and redeploy. The log event is `scheduled_cleanup_completed` with `cleanedChannels`.
+
+Preview the next deletion set (read-only; replace the cutoff with the current time minus 92 days, in milliseconds):
+
+```sql
+SELECT id, telegram_chat_id FROM channels c
+WHERE stopped_at IS NULL AND max(created_at, coalesce(last_vote_at, 0), coalesce(resumed_at, 0),
+  coalesce((SELECT max(won_at) FROM vote_wins v WHERE v.channel_id = c.id), 0)) < :cutoff;
+```
+
 ## 10. Known issues and open follow-ups
 
 - The daily `telegram_updates` ledger prune depends on the cron.
 - D1 error 7403 on the first call of a session: rerun.
-- `ENABLE_SCHEDULED_CLEANUP` stays `"false"` on production until the deletion set is reviewed. Paused groups (`stopped_at` set) are never deleted by it.
 - Decide when to retire MongoDB Atlas (currently backup and re-import source only).
 - Rotate the bot tokens and webhook secrets.
 - Add edge rate limiting.

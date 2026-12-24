@@ -1,6 +1,10 @@
 import type { ReleaseAnnouncementJob } from './queues/release-announcement-job';
 
-export type WorkerBindings = Omit<Env, 'RELEASE_QUEUE' | 'BOT_ENVIRONMENT'> & {
+export type WorkerBindings = Omit<
+    Env,
+    'RELEASE_QUEUE' | 'BOT_ENVIRONMENT' | 'ENABLE_SCHEDULED_CLEANUP'
+> & {
+    ENABLE_SCHEDULED_CLEANUP: 'true' | 'false';
     BOT_ENVIRONMENT: Env['BOT_ENVIRONMENT'] | 'preview';
     RELEASE_QUEUE: Queue<ReleaseAnnouncementJob>;
 };

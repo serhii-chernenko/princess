@@ -326,7 +326,7 @@ describe('Release announcements on D1', () => {
             (await readChannel(sentId))?.releaseVersion,
             currentVersion
         );
-        assert.match(deliveredTexts[0] ?? '', /Бот оновлено до версії/);
+        assert.match(deliveredTexts[0] ?? '', /Бота оновлено до версії/);
 
         assert.deepEqual(await readAnnouncement(blockedId), {
             status: 'skipped',

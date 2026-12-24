@@ -7,6 +7,7 @@ import {
     type ChannelSnapshotPayload
 } from '../channel-snapshot-payload';
 import type { AppDb } from '../client';
+import type { ResetLoopColumns } from './channel-repository';
 import {
     channelMembers,
     channelSnapshots,
@@ -31,11 +32,17 @@ interface SnapshotWriteInput {
     snapshot: NewChannelSnapshot;
 }
 
+interface ResetChannelInput extends SnapshotWriteInput {
+    /** Without a last vote the automatic votes stop until someone runs /run. */
+    keepLastVote?: boolean;
+}
+
 interface RestoreChannelInput {
     telegramChatId: number;
     payload: ChannelSnapshotPayload;
     releaseVersion: string;
     safetySnapshot: NewChannelSnapshot | null;
+    resetLoop: ResetLoopColumns | null;
     now: Date;
 }
 
@@ -164,7 +171,11 @@ export const createChannelSnapshotRepository = (db: AppDb) => {
                 return deleted.length;
             });
         },
-        resetChannelWithSnapshot({ channelId, snapshot }: SnapshotWriteInput) {
+        resetChannelWithSnapshot({
+            channelId,
+            snapshot,
+            keepLastVote = false
+        }: ResetChannelInput) {
             return tryDb(() => {
                 return db.batch([
                     deleteExpiredStatement(snapshot.createdAt),
@@ -176,10 +187,14 @@ export const createChannelSnapshotRepository = (db: AppDb) => {
                             updatedAt: snapshot.createdAt
                         })
                         .where(eq(channelMembers.channelId, channelId)),
-                    db
-                        .update(channels)
-                        .set({ lastVoteAt: null })
-                        .where(eq(channels.id, channelId))
+                    ...(keepLastVote
+                        ? []
+                        : [
+                              db
+                                  .update(channels)
+                                  .set({ lastVoteAt: null })
+                                  .where(eq(channels.id, channelId))
+                          ])
                 ]);
             });
         },
@@ -197,6 +212,7 @@ export const createChannelSnapshotRepository = (db: AppDb) => {
             payload,
             releaseVersion,
             safetySnapshot,
+            resetLoop,
             now
         }: RestoreChannelInput) {
             return tryDb(() => {
@@ -251,6 +267,8 @@ export const createChannelSnapshotRepository = (db: AppDb) => {
                                 ? null
                                 : new Date(payload.channel.lastVoteAt),
                         stoppedAt: null,
+                        resumedAt: now,
+                        ...resetLoop,
                         createdAt: new Date(payload.channel.createdAt)
                     })
                 );

@@ -11,6 +11,11 @@ import {
     type AppLocale
 } from '../i18n';
 import {
+    getNextResetAt,
+    readResetLoopSchedule,
+    type ResetLoopSchedule
+} from '../utils/reset-loop';
+import {
     formatUserName,
     isInactiveTelegramMember,
     randomInt
@@ -25,6 +30,7 @@ import {
     serializeChannelSnapshotPayload
 } from '../../db/channel-snapshot-payload';
 import { createRepositories } from '../../db/repositories';
+import type { ResetLoopColumns } from '../../db/repositories/channel-repository';
 import type { NewChannelSnapshot } from '../../db/repositories/channel-snapshot-repository';
 import { proposalTtlMilliseconds } from '../../db/repositories/proposal-request-repository';
 import { createDb } from '../../db/client';
@@ -532,10 +538,6 @@ export const createGameService = (
         return activePlayers;
     };
 
-    const resetChannelRun = async (channelId: number) => {
-        await runEffect(repositories.channels.resetChannelRun(channelId));
-    };
-
     const getPrintablePlayers = async (
         telegramChatId: number,
         channelId: number,
@@ -658,8 +660,6 @@ export const createGameService = (
                 throw new BotUserError(LL.hasNotData(), { silent: true });
             }
 
-            await resetChannelRun(channel.id);
-
             throw new BotUserError(LL.playersNotFound());
         }
 
@@ -667,8 +667,6 @@ export const createGameService = (
             if (type === 'auto') {
                 throw new BotUserError(LL.hasNotData(), { silent: true });
             }
-
-            await resetChannelRun(channel.id);
 
             throw new BotUserError(LL.playersNotEnough());
         }
@@ -889,6 +887,161 @@ export const createGameService = (
         );
     };
 
+    const getResetLoop = async (telegramChatId: number, locale: AppLocale) => {
+        const channel = await findChannel(telegramChatId);
+
+        if (!channel) {
+            throw new BotUserError(getMessages(locale).hasNotData());
+        }
+
+        return {
+            channel,
+            schedule: readResetLoopSchedule(channel),
+            nextResetAt: channel.nextResetAt
+        };
+    };
+
+    const buildResetLoopColumns = (
+        schedule: ResetLoopSchedule | null,
+        now: Date
+    ): ResetLoopColumns => {
+        return {
+            resetLoopPeriod: schedule?.period ?? null,
+            resetLoopDay: schedule?.day ?? null,
+            resetLoopMonth: schedule?.month ?? null,
+            nextResetAt: schedule ? getNextResetAt(schedule, now) : null
+        };
+    };
+
+    const setResetLoop = async (
+        telegramChatId: number,
+        schedule: ResetLoopSchedule | null,
+        locale: AppLocale = getDefaultAppLocale(),
+        now = new Date()
+    ) => {
+        const { channel } = await getResetLoop(telegramChatId, locale);
+        const columns = buildResetLoopColumns(schedule, now);
+
+        await runEffect(
+            repositories.channels.updateResetLoop(channel.id, columns)
+        );
+
+        return columns.nextResetAt;
+    };
+
+    /** The reset itself, shared by the cron and `/loop now`. Automatic votes keep going. */
+    const resetLoopScores = async (
+        channel: ChannelRow,
+        schedule: ResetLoopSchedule,
+        now: Date
+    ) => {
+        const locale =
+            normalizeAppLocale(channel.language) ?? getDefaultAppLocale();
+        const memberRows = await runEffect(
+            repositories.channelMembers.listMembersForChannel(channel.id)
+        );
+        const standings = getSortedPrintablePlayers(memberRows, 'top');
+
+        if (standings.length === 0) {
+            return { state: 'empty' as const, locale };
+        }
+
+        const snapshot = await loadChannelSnapshot(channel);
+
+        if (snapshot.exceedsLimits) {
+            return { state: 'too-large' as const, locale };
+        }
+
+        await runEffect(
+            repositories.channelSnapshots.resetChannelWithSnapshot({
+                channelId: channel.id,
+                snapshot: buildSnapshotRow(
+                    channel.telegramChatId,
+                    'reset',
+                    snapshot.text,
+                    now
+                ),
+                keepLastVote: true
+            })
+        );
+
+        return { state: 'reset' as const, locale, schedule, standings };
+    };
+
+    const runLoopResetNow = async (
+        telegramChatId: number,
+        locale: AppLocale = getDefaultAppLocale(),
+        now = new Date()
+    ) => {
+        const LL = getMessages(locale);
+        const { channel, schedule } = await getResetLoop(
+            telegramChatId,
+            locale
+        );
+
+        if (!schedule) {
+            throw new BotUserError(LL.resetLoop.nowNeedsSchedule());
+        }
+
+        if (channel.stoppedAt) {
+            throw new BotUserError(LL.gameStopped());
+        }
+
+        const result = await resetLoopScores(channel, schedule, now);
+
+        if (result.state === 'too-large') {
+            throw new BotUserError(LL.snapshotTooLarge());
+        }
+
+        if (result.state === 'empty') {
+            throw new BotUserError(LL.resetLoop.nothingToReset());
+        }
+
+        return result;
+    };
+
+    const listDueResetLoops = (now: Date, limit: number) => {
+        return runEffect(
+            repositories.channels.listChannelsDueForReset(now, limit)
+        );
+    };
+
+    const runDueLoopReset = async (channel: ChannelRow, now: Date) => {
+        const schedule = readResetLoopSchedule(channel);
+        const dueAt = channel.nextResetAt;
+
+        if (!schedule || !dueAt) {
+            throw new Error('Due channel has no valid reset schedule');
+        }
+
+        const nextResetAt = getNextResetAt(schedule, now);
+        const isClaimed = await runEffect(
+            repositories.channels.moveNextReset(channel.id, dueAt, nextResetAt)
+        );
+
+        if (!isClaimed) {
+            return { state: 'already-claimed' as const };
+        }
+
+        if (channel.stoppedAt) {
+            return { state: 'paused' as const };
+        }
+
+        try {
+            return await resetLoopScores(channel, schedule, now);
+        } catch (error) {
+            await runEffect(
+                repositories.channels.moveNextReset(
+                    channel.id,
+                    nextResetAt,
+                    dueAt
+                )
+            );
+
+            throw error;
+        }
+    };
+
     const stopChannel = async (
         telegramChatId: number,
         locale: AppLocale = getDefaultAppLocale(),
@@ -987,6 +1140,25 @@ export const createGameService = (
             );
         }
 
+        const savedLoop = payload.channel.resetLoop;
+        const resetLoop: ResetLoopColumns = currentChannel
+            ? {
+                  resetLoopPeriod: currentChannel.resetLoopPeriod,
+                  resetLoopDay: currentChannel.resetLoopDay,
+                  resetLoopMonth: currentChannel.resetLoopMonth,
+                  nextResetAt: currentChannel.nextResetAt
+              }
+            : buildResetLoopColumns(
+                  savedLoop
+                      ? readResetLoopSchedule({
+                            resetLoopPeriod: savedLoop.period,
+                            resetLoopDay: savedLoop.day,
+                            resetLoopMonth: savedLoop.month
+                        })
+                      : null,
+                  now
+              );
+
         await runEffect(
             repositories.channelSnapshots.restoreChannelFromSnapshot({
                 telegramChatId,
@@ -1001,6 +1173,7 @@ export const createGameService = (
                               safetySnapshotText,
                               now
                           ),
+                resetLoop,
                 now
             })
         );
@@ -1231,6 +1404,11 @@ export const createGameService = (
         getPrintablePlayers,
         runVote,
         resetScores,
+        getResetLoop,
+        setResetLoop,
+        runLoopResetNow,
+        listDueResetLoops,
+        runDueLoopReset,
         stopChannel,
         forgetChannel,
         restoreChannel,

@@ -669,6 +669,48 @@ test('scheduled cleanup remains gated by the environment flag', async () => {
     assert.equal(processedLedgerPruneCalls, 1);
 });
 
+test('daily cleanup removes groups inactive for more than three months', async () => {
+    const { database } = createReadinessDatabase(1);
+    const cutoffs: Date[] = [];
+    const startedAt = Date.now();
+
+    await runScheduledTasks(
+        {
+            cron: '0 0 * * *',
+            scheduledTime: startedAt,
+            noRetry() {}
+        } satisfies ScheduledController,
+        {
+            ...createBindings(database, 'production'),
+            ENABLE_SCHEDULED_CLEANUP: 'true'
+        },
+        {} as ExecutionContext,
+        {
+            async cleanupInactiveChannels(_env, inactiveSince) {
+                cutoffs.push(inactiveSince);
+                return 0;
+            },
+            async pruneProcessedTelegramUpdates() {
+                return 0;
+            },
+            async pruneAbandonedTelegramUpdates() {
+                return 0;
+            },
+            async pruneExpiredChannelSnapshots() {
+                return 0;
+            },
+            async pruneExpiredProposalRequests() {
+                return 0;
+            }
+        }
+    );
+
+    const age = startedAt - (cutoffs[0]?.getTime() ?? 0);
+
+    assert.equal(cutoffs.length, 1);
+    assert.ok(Math.abs(age - 92 * 24 * 60 * 60 * 1000) < 60_000);
+});
+
 test('daily maintenance prunes expired channel snapshots even with cleanup disabled', async () => {
     const { database } = createReadinessDatabase(1);
     const controller = {

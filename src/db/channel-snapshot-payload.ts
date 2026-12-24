@@ -1,4 +1,11 @@
-import type { channelMembers, channels, players, voteWins } from './schema';
+import {
+    resetLoopPeriods,
+    type channelMembers,
+    type channels,
+    type players,
+    type ResetLoopPeriod,
+    type voteWins
+} from './schema';
 
 export const channelSnapshotRetentionMilliseconds = 7 * 24 * 60 * 60 * 1000;
 export const channelSnapshotPayloadMaxBytes = 1_900_000;
@@ -13,6 +20,12 @@ const restoreFixedStatementCount = 6;
 
 const voteWinModeValues = ['auto', 'manual', 'sudo'];
 
+interface SnapshotResetLoop {
+    period: ResetLoopPeriod;
+    day: number;
+    month: number | null;
+}
+
 export interface ChannelSnapshotPayload {
     version: 1;
     channel: {
@@ -22,6 +35,8 @@ export interface ChannelSnapshotPayload {
         lastVoteAt: number | null;
         stoppedAt: number | null;
         createdAt: number;
+        /** Missing in snapshots taken before /loop existed. */
+        resetLoop?: SnapshotResetLoop | null;
     };
     members: Array<{
         telegramUserId: number;
@@ -64,6 +79,17 @@ const isNullableInteger = (value: unknown): value is number | null => {
     return value === null || isInteger(value);
 };
 
+const isResetLoopPayload = (value: unknown) => {
+    return (
+        value === undefined ||
+        value === null ||
+        (isRecord(value) &&
+            resetLoopPeriods.some(period => period === value.period) &&
+            isInteger(value.day) &&
+            isNullableInteger(value.month))
+    );
+};
+
 const isChannelPayload = (value: unknown) => {
     return (
         isRecord(value) &&
@@ -72,7 +98,8 @@ const isChannelPayload = (value: unknown) => {
         typeof value.releaseVersion === 'string' &&
         isNullableInteger(value.lastVoteAt) &&
         isNullableInteger(value.stoppedAt) &&
-        isInteger(value.createdAt)
+        isInteger(value.createdAt) &&
+        isResetLoopPayload(value.resetLoop)
     );
 };
 
@@ -135,7 +162,15 @@ export const buildChannelSnapshotPayload = (
             releaseVersion: channel.releaseVersion,
             lastVoteAt: channel.lastVoteAt?.getTime() ?? null,
             stoppedAt: channel.stoppedAt?.getTime() ?? null,
-            createdAt: channel.createdAt.getTime()
+            createdAt: channel.createdAt.getTime(),
+            resetLoop:
+                channel.resetLoopPeriod && channel.resetLoopDay
+                    ? {
+                          period: channel.resetLoopPeriod,
+                          day: channel.resetLoopDay,
+                          month: channel.resetLoopMonth
+                      }
+                    : null
         },
         members: memberRows.map(({ member, player }) => {
             return {

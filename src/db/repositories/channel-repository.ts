@@ -1,8 +1,13 @@
-import { and, eq, isNotNull, isNull, lt, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, isNull, lte, ne, sql } from 'drizzle-orm';
 import { Effect } from 'effect';
 
 import type { AppDb } from '../client';
-import { channelMembers, channels } from '../schema';
+import { channelMembers, channels, voteWins } from '../schema';
+
+export type ResetLoopColumns = Pick<
+    typeof channels.$inferSelect,
+    'resetLoopPeriod' | 'resetLoopDay' | 'resetLoopMonth' | 'nextResetAt'
+>;
 
 const try_db = <A>(execute: () => Promise<A>) => {
     return Effect.tryPromise({
@@ -14,9 +19,20 @@ const try_db = <A>(execute: () => Promise<A>) => {
 };
 
 const getInactiveChannelCondition = (cutoff: Date) => {
+    // /reset clears last_vote_at, so a recorded win also counts as a draw. A
+    // group without draws gets its time from the day it was added or resumed.
+    const lastActivityAt = sql`max(
+        ${channels.createdAt},
+        coalesce(${channels.lastVoteAt}, 0),
+        coalesce(${channels.resumedAt}, 0),
+        coalesce((
+            select max(${voteWins.wonAt}) from ${voteWins}
+            where ${voteWins.channelId} = ${channels.id}
+        ), 0)
+    )`;
+
     return and(
-        isNotNull(channels.lastVoteAt),
-        lt(channels.lastVoteAt, cutoff),
+        sql`${lastActivityAt} < ${cutoff.getTime()}`,
         isNull(channels.stoppedAt)
     );
 };
@@ -105,6 +121,7 @@ export const createChannelRepository = (db: AppDb) => {
                     .update(channels)
                     .set({
                         stoppedAt: null,
+                        resumedAt: new Date(),
                         releaseVersion
                     })
                     .where(eq(channels.telegramChatId, telegramChatId));
@@ -174,14 +191,42 @@ export const createChannelRepository = (db: AppDb) => {
                 return channel ?? null;
             });
         },
-        resetChannelRun(channelId: number) {
+        updateResetLoop(channelId: number, resetLoop: ResetLoopColumns) {
             return try_db(() => {
                 return db
                     .update(channels)
-                    .set({
-                        lastVoteAt: null
-                    })
+                    .set(resetLoop)
                     .where(eq(channels.id, channelId));
+            });
+        },
+        listChannelsDueForReset(now: Date, limit: number) {
+            return try_db(() => {
+                return db
+                    .select()
+                    .from(channels)
+                    .where(lte(channels.nextResetAt, now))
+                    .orderBy(asc(channels.nextResetAt), asc(channels.id))
+                    .limit(limit);
+            });
+        },
+        moveNextReset(
+            channelId: number,
+            expectedNextResetAt: Date,
+            nextResetAt: Date
+        ) {
+            return try_db(async () => {
+                const moved = await db
+                    .update(channels)
+                    .set({ nextResetAt })
+                    .where(
+                        and(
+                            eq(channels.id, channelId),
+                            eq(channels.nextResetAt, expectedNextResetAt)
+                        )
+                    )
+                    .returning({ id: channels.id });
+
+                return moved.length > 0;
             });
         },
         countChannels() {

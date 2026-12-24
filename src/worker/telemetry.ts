@@ -41,6 +41,10 @@ type TelemetryFields = {
     prunedProcessedTelegramUpdates?: number;
     prunedAbandonedTelegramUpdates?: number;
     prunedChannelSnapshots?: number;
+    dueChannels?: number;
+    resetChannels?: number;
+    skippedChannels?: number;
+    failedChannels?: number;
     releaseVersion?: string;
     errorCode?: number | null;
     delaySeconds?: number;
@@ -56,6 +60,7 @@ type TelemetryFields = {
         | 'resume'
         | 'forget'
         | 'restore'
+        | 'loop'
         | 'propose';
     result?:
         | 'joined'
@@ -92,6 +97,7 @@ const commandCategories = new Set([
     'run',
     'sudorun',
     'reset',
+    'loop',
     'stop',
     'forget',
     'restore',

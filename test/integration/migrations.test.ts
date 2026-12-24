@@ -110,6 +110,11 @@ describe('D1 migrations', () => {
             findObject('channels')?.sql ?? '',
             /`bot_admin_checked_at` integer/
         );
+        assert.match(
+            findObject('channels')?.sql ?? '',
+            /`next_reset_at` integer/
+        );
+        assert.equal(findObject('channels_next_reset_at_index')?.type, 'index');
     });
 
     it('is a no-op when applied a second time', async () => {
@@ -118,7 +123,7 @@ describe('D1 migrations', () => {
 
         await harness.applyMigrations();
 
-        assert.equal(appliedBefore, 9);
+        assert.equal(appliedBefore, 11);
         assert.equal(
             await countRows(harness, '__drizzle_migrations'),
             appliedBefore
@@ -143,7 +148,7 @@ describe('D1 migrations', () => {
         assert.equal(table?.name, migrationsTableName);
         assert.ok(columns.some(column => column.name === 'hash'));
         assert.ok(columns.some(column => column.name === 'id'));
-        assert.equal(hashes.length, 9);
+        assert.equal(hashes.length, 11);
         assert.ok(hashes.every(row => row.hash.length > 0));
     });
 

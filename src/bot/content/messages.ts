@@ -18,6 +18,7 @@ const commandOrder = [
     'list',
     'top',
     'reset',
+    'loop',
     'stop',
     'forget',
     'restore',
@@ -46,7 +47,14 @@ const congratsOrder = [
     'line16',
     'line17',
     'line18',
-    'line19'
+    'line19',
+    'line20',
+    'line21',
+    'line22',
+    'line23',
+    'line24',
+    'line25',
+    'line26'
 ] as const;
 
 export const releaseGroupOrder = [
@@ -127,6 +135,10 @@ export const getHelpEntries = (
         {
             question: LL.help.items.restore.question(),
             answer: LL.help.items.restore.answer()
+        },
+        {
+            question: LL.help.items.inactivity.question(),
+            answer: LL.help.items.inactivity.answer()
         },
         {
             question: LL.help.items.debug.question(),

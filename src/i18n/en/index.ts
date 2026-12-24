@@ -24,6 +24,70 @@ const en: BaseTranslation = {
     successLeave: `You won't be today's princess anymore, {name:string}! 🙍‍♀️`,
     alreadyLeave: `You already opted out of the game, {name:string}! 🙅‍♀️`,
     successReset: `Princess achievements wiped clean! 💇‍♀️\nChanged your mind? An admin can bring them back with /restore@{username:string} within 7 days.`,
+    resetLoop: {
+        statusOff: 'Automatic score reset is off.',
+        statusOn: `Scores reset automatically {schedule:string}. 🔁\nNext reset: {date:string}, 00:00 Kyiv time.`,
+        schedule: {
+            weekly: 'every week ({weekday:string})',
+            monthly: 'every month (day {day:number})',
+            yearly: 'every year ({date:string})'
+        },
+        usage: `How to set it up (admins only):\n/loop weekly - every Monday\n/loop weekly friday - every Friday\n/loop monthly - on the 1st\n/loop monthly 15 - on the 15th\n/loop yearly - on 1 January\n/loop yearly 25.12 - on 25 December (day.month)\n/loop off - turn it off\n/loop now - reset right now to see how it works\n\nIf a month is shorter, the reset happens on its last day.`,
+        invalid: `I didn't get that 🤷‍♀️`,
+        nowNeedsSchedule: 'Choose a period first, for example /loop weekly',
+        nothingToReset:
+            'Nobody has any points yet, there is nothing to reset 🤷‍♀️',
+        doneTitle: {
+            weekly: 'The week is over!',
+            monthly: 'The month is over!',
+            yearly: 'The year is over!'
+        },
+        winnerTitle: {
+            weekly: 'Princess of the week',
+            monthly: 'Princess of the month',
+            yearly: 'Princess of the year'
+        },
+        winnersTitle: {
+            weekly: 'Princesses of the week',
+            monthly: 'Princesses of the month',
+            yearly: 'Princesses of the year'
+        },
+        congrats: {
+            any: {
+                line01: `{nick:string}, you've collected so many crowns that the Tower of London wants to borrow a few!`,
+                line02: `There's a whole tin of peas under your mattress by now, {nick:string}, my princess!`,
+                line03: `{nick:string}, that crown has grown on you, it only comes off with the hairdo!`
+            },
+            weekly: {
+                line01: `{nick:string}, all week long the crown only had eyes for you!`,
+                line02: `{nick:string}, you melted so many hearts this week that the neighbours downstairs are complaining about a flood!`,
+                line03: `{nick:string}, the week is over and you're still the prettiest!`,
+                line04: `{nick:string}, it took you one week to make everyone fall for you, even the ones who only came to read the chat!`,
+                line05: `The magic mirror wants a day off, {nick:string}, it spent all week repeating that you're the fairest!`,
+                line06: `{nick:string}, we've talked about nothing but you all week!`,
+                line07: `We looked all week, {nick:string}, and found no one prettier than you!`
+            },
+            monthly: {
+                line01: `Fly me to the moon? No need, {nick:string}, you've been shining right here all month!`,
+                line02: `{nick:string}, after a month together the throne is so used to you that it won't let anyone else sit down!`,
+                line03: `{nick:string}, a whole month on the throne! Shall we fetch you a cushion?`,
+                line04: `{nick:string}, the storytellers filled every notebook writing about you this month and ran out to buy more!`,
+                line05: `{nick:string}, this month's rent for the throne is paid in kisses, the palace keys are yours!`,
+                line06: `{nick:string}, that crown has fitted you like a glove all month!`,
+                line07: `{nick:string}, we've been admiring you all month and still can't get enough!`,
+                line08: `{nick:string}, a month on, and we're still not used to how gorgeous you are!`,
+                line09: `{nick:string}, a month in the crown and still no airs and graces. You're a gem of a princess!`
+            },
+            yearly: {
+                line01: `{nick:string}, it rained all year, and we never noticed, because we had you!`,
+                line02: `Twelve months, twelve points from every jury: {nick:string}, you've won our Eurovision!`,
+                line03: `{nick:string}, everything got pricier this year, but you were priceless all along!`,
+                line04: `{nick:string}, a full year as a princess goes on your CV, the whole chat will be your reference!`,
+                line05: `{nick:string}, a calendar has 365 days, and every single one needs your photo!`
+            }
+        },
+        done: `<strong>{title:string} 🎉</strong>\n\n{winnerTitle:string}:\n\n👸 <strong>{winner:string}</strong>\n\n<em>{congrats:string}</em>\n\n<strong>Results 👑</strong>\n{top:string}\n\nScores are back to zero and the game goes on!\nNext reset: {date:string}\n\nAn admin can bring the scores back with /restore@{username:string} within 7 days.`
+    },
     successStop: `The game is paused ⏸️ Players and scores are kept.\nTo resume, an admin runs /start.`,
     alreadyStop: `The game is already paused ⏸️\nTo resume, an admin runs /start.`,
     gameStopped: `The game is paused ⏸️ The princess detector is resting.\nTo resume, an admin runs /start.`,
@@ -57,6 +121,7 @@ const en: BaseTranslation = {
         list: '/list - Show all players',
         top: '/top - Show TOP-10 players',
         reset: '/reset - Reset player scores (can be undone with /restore)',
+        loop: '/loop - Reset scores automatically every week, month or year',
         stop: '/stop - Pause the game (data is kept)',
         forget: '/forget - Delete all group data (can be undone with /restore within 7 days)',
         restore:
@@ -135,7 +200,14 @@ const en: BaseTranslation = {
         line16: `{nick:string}, shine bright like a diamond!`,
         line17: `{nick:string}, you're sweet trouble in the best way!`,
         line18: `{nick:string}, with you around even winter starts feeling like spring!`,
-        line19: `{nick:string}, without you a warm summer night feels cold as winter!`
+        line19: `{nick:string}, without you a warm summer night feels cold as winter!`,
+        line20: `{nick:string}, you're like a Sunday roast: worth waiting for all week!`,
+        line21: `Jam first or cream first? You first, {nick:string}!`,
+        line22: `{nick:string}, you're such a kitty that even Puss in Boots took his hat off to you!`,
+        line23: `{nick:string}, even if you leave me on read, I'll frame those two blue ticks!`,
+        line24: `Roses are red, violets are blue, {nick:string}, the whole Chelsea Flower Show has nothing on you!`,
+        line25: `{nick:string}, you're not just a crumpet, you're the whole Bake Off tent!`,
+        line26: `Here comes the sun, {nick:string}, and it's asking you for tips on how to shine!`
     },
     faq: '<strong>Questions and answers:</strong>\n\n{faq:string}\n\n<strong>If you have any questions, feel free to contact the bot author:</strong>\n- Email: {mail:string}',
     help: {
@@ -155,6 +227,10 @@ const en: BaseTranslation = {
             restore: {
                 question: 'What if the group data was deleted by accident?',
                 answer: '- /stop only pauses the game: players and scores stay, and /start resumes it.\n- Before /reset and /forget the bot automatically keeps a backup for 7 days.\n- An admin can run /restore to bring back the latest backup.\n- In groups write /stop, /reset, /forget and /restore with the @username of the bot, for example /stop@bot_username. In groups with several bots Telegram usually adds it automatically when you pick the command from the menu.'
+            },
+            inactivity: {
+                question: 'Does the bot keep the group data if nobody plays?',
+                answer: '- If there has been no draw for more than 3 months, the bot deletes the group data: players, scores and history. The Telegram group itself stays.\n- If there has never been a draw, the 3 months count from the day the bot was added.\n- /restore cannot bring this data back.\n- To keep the data, run a draw or pause the game with /stop and the bot name. Data of paused groups is not deleted.\n- To start again after the deletion, run /start.'
             },
             debug: {
                 question:
