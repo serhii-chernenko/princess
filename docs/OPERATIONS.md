@@ -354,7 +354,7 @@ pnpm run releases:sync
 
 `releases.generated.json` is generated: never edit it by hand. `CHANGELOG.md` is the human-owned history.
 
-Announcements go out automatically after the production deploy: the deploy step triggers a broadcast, which enqueues one message per group on `princess-release-announcements`. Delivery is at-most-once. Per-group results are in the `release_announcements` table (`queued`, `sending`, `sent`, `skipped`, `failed`).
+Announcements go out automatically after the production deploy: the deploy step triggers a broadcast, which enqueues one message per group on `princess-release-announcements`. Delivery is at-most-once. Right after a deploy the previous Worker version can still consume jobs: it retries jobs for a release newer than its own, so the new version sends them. Rows that stay `queued` for more than 3 hours are enqueued again by the `*/10` cron. Per-group results are in the `release_announcements` table (`queued`, `sending`, `sent`, `skipped`, `failed`).
 
 Manual trigger (needs `WORKER_BASE_URL` and `TELEGRAM_WEBHOOK_SECRET` in `.dev.vars.production`):
 

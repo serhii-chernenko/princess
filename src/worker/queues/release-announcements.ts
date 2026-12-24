@@ -206,8 +206,24 @@ const handleMessage = async (
 
     const job = message.body;
     const { releaseVersion, channelId } = job;
+    const currentReleaseVersion = dependencies.getCurrentReleaseVersion();
 
-    if (releaseVersion !== dependencies.getCurrentReleaseVersion()) {
+    // Right after a deploy the previous Worker version can still consume jobs
+    // for a release it does not know yet. Leave them for the new version.
+    if (isSemverLower(currentReleaseVersion, releaseVersion)) {
+        const delaySeconds = getBackoffSeconds(message.attempts);
+
+        dependencies.log({
+            event: 'release_announcement_newer_job',
+            releaseVersion,
+            channelId,
+            delaySeconds
+        });
+        message.retry({ delaySeconds });
+        return;
+    }
+
+    if (releaseVersion !== currentReleaseVersion) {
         dependencies.log({
             event: 'release_announcement_stale_job',
             releaseVersion,

@@ -518,6 +518,19 @@ test('jobs for a release that is no longer the latest are acknowledged as stale'
     assert.equal(state.claims, 0);
 });
 
+test('a Worker version older than the job leaves it in the queue for the new version', async () => {
+    const { outcome, state } = await runOne({ currentVersion: '4.9.0' });
+
+    assert.equal(outcome.acked, false);
+    assert.equal(outcome.retried, true);
+    assert.deepEqual(outcome.retryOptions, {
+        delaySeconds: getBackoffSeconds(1)
+    });
+    assert.equal(state.logs[0]?.event, 'release_announcement_newer_job');
+    assert.deepEqual(state.sent, []);
+    assert.equal(state.claims, 0);
+});
+
 test('a state write is retried and a persistent failure acknowledges without resending', async () => {
     const harness = createHarness();
     const { message, outcome } = createMessage();
